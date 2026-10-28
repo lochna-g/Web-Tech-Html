@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../Documents/htmlproject"
+		},
+		{
+			"name": "Web-Tech-Html",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Web-Tech-Html"
+	}
+}
