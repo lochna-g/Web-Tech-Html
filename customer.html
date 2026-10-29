@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Area - HypeStep</title>
+</head>
+<body>
+  <header>
+    <h1>HypeStep</h1>
+    <nav>
+      <a href="index.html">Home</a> |
+      <a href="shoppingCart.html">Shopping Cart</a> |
+      <a href="customer.html">Customer Area</a> |
+      <a href="about.html">About us</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    <h2>Your customer area</h2>
+
+    <h3>Personal information</h3>
+    <!-- Sample data; real user data comes from the database in later exercise sheets -->
+    <form action="customer.html" method="post">
+      <p>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" value="sneaker_fan">
+      </p>
+      <p>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" value="sample1234">
+      </p>
+      <p><button type="submit">Save changes</button></p>
+    </form>
+
+    <h3>Recent orders</h3>
+    <table border="1" cellpadding="4">
+      <tr><th>Order no.</th><th>Date</th><th>Items</th><th>Total</th></tr>
+      <tr><td>1002</td><td>2026-10-12</td><td>Classic Low 301 (size 42)</td><td>&euro; 89.90</td></tr>
+      <tr><td>1001</td><td>2026-09-30</td><td>Swift Road 101 (size 42)</td><td>&euro; 119.90</td></tr>
+    </table>
+
+    <h3>Account</h3>
+    <form action="index.html" method="get">
+      <button type="submit">Unregister (delete account)</button>
+    </form>
+    <p><a href="logout.html">Logout</a></p>
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 HypeStep</p>
+  </footer>
+</body>
+</html>
