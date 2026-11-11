@@ -7,34 +7,80 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
-    <title>Document</title>
+    <title>WOMEN</title>
 </head>
-<body>
-    <header>
-        <nav class="flex justify-between items-center flex-wrap">
-            <a href="#" class="flex items-center space-x-2 mb-2 md:mb-0">
+<body class="hs">
+    <header class="site-header">
+        <nav class="site-nav">
+            <a href="#" class="logo">
                 <img src="../Images/HypeStep sneaker logo with motion emblem.png" alt="" width="200" height="100">
               </a>
 
-            <ul class="flex space-x-4 text-purple-800 font-semibold flex-wrap">
-              <li><a href="/customer.html">Profile</a></li>
-              <li><a href="/categeory/women.html">Women</a></li>
-              <li><a href="/categeory/men.html">Men</a></li>
-              <!-- <li><a href="/registration.html">Registration</a></li>
-              <li><a href="/login.html" id="cartLink">Login</a></li> -->
-              <li><a href="/logout.html">Logout</a></li>
-              <li><a href="/about.html">About</a></li>
+            <ul class="nav-links">
+              <li><a href="../customer.html">Profile</a></li>
+              <li><a href="../categeory/women.html">Women</a></li>
+              <li><a href="../categeory/men.html">Men</a></li>
+              <li><a href="../logout.html">Logout</a></li>
+              <li><a href="../about.html">About</a></li>
             </ul>
         </nav>
     </header>
-    <main>
+    <main class="category-page">
     <h1>Women's Sneakers</h1>
-    <p>Choose a subcategory:</p>
+    <p class="category-intro">Find your next pair. Choose your style.</p>
 
-    <ul>
-        <li><a href="../Subcategories/WomenRunning.html">Running</a></li>
-        <li><a href="../Subcategories/WomenCasual.html">Casual</a></li>
-    </ul>
-</main>
+    <div class="subcategory-grid">
+        <a class="subcategory-card" href ="../subcategories/WomenRunning.html">
+            <img src="../Images/RunningWomen.jpg" alt="Running Sneakers Women" width="250">
+            <h2>Running</h2>
+            <p>Comfort for every kilometre.</p>
+            <span class="subcategory-action">View Sneakers</span>
+        </a>
+
+        <a class="subcategory-card" href="../subcategories/WomenCasual.html">
+                <img src="../Images/CasualWomen.jpg" alt="Casual Sneakers Women" width="250">
+                <h2>Casual</h2>
+                <p>Everyday style for every occasion.</p>
+                <span class="subcategory-action">View Sneakers</span>
+        </a>
+
+    </div>
+    </main>
 </body>
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">HypeStep</p>
+        <p>Sneakers that fit your style and make every step count.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/categeory/women.html">Women</a></li>
+          <li><a href="/categeory/men.html">Men</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/customer.html">Profile</a></li>
+          <li><a href="/login.html">Login</a></li>
+          <li><a href="/registration.html">Registration</a></li>
+          <li><a href="/logout.html">Logout</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 HypeStep</p>
+    </div>
+  </footer>
+
 </html>
