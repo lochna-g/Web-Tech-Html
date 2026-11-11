@@ -398,3 +398,83 @@ body.hs .link-list {
   body.hs .form { padding: 1.25em; }
 
 }
+
+/* Men and Women category pages */
+
+body.hs main.category-page {
+    max-width: 1240px;
+    text-align: left;
+}
+
+body.hs .category-page p {
+    text-align: left;
+    text-align-last: left;
+    color: var(--muted);
+}
+
+body.hs .subcategory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+body.hs main a.subcategory-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--gray-bg);
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+body.hs .subcategory-number {
+    margin-bottom: 32px;
+    color: var(--muted);
+}
+
+body.hs .subcategory-card h2 {
+    font-size: 2em;
+}
+
+body.hs .subcategory-action {
+    display: inline-block;
+    margin-top: auto;
+    padding: 12px 24px;
+    border-radius: var(--pill);
+    background: var(--black);
+    color: var(--white);
+}
+
+body.hs main a.subcategory-card:hover,
+body.hs main a.subcategory-card:focus-visible {
+    color: var(--black);
+    background: #e5e2e0;
+    transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+    body.hs .subcategory-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+body.hs .category-page .category-intro {
+    font-size: 1.2em;
+    color: #666;
+    line-height: 1.6;
+    margin-top: 12px;
+    margin-bottom: 32px;
+}
+
+body.hs .subcategory-card img {
+    display: block;
+    width: 100%;
+    height: 450px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
