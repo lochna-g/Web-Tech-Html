@@ -558,8 +558,8 @@ body.hs .product-layout {
 }
 
 body.hs .product-photo {
-    padding: 24px;
-    background: var(--gray-bg);
+    padding: 9px;
+    background: transparent;
     border: 1px solid var(--line);
     border-radius: var(--radius);
 }
@@ -567,7 +567,7 @@ body.hs .product-photo {
 body.hs .product-photo img {
     display: block;
     width: 100%;
-    height: 450px;
+    height: 300px;
     object-fit: contain;
 }
 

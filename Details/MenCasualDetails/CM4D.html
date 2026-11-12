@@ -27,21 +27,25 @@
     </header>
 
     <main>
-        <h2>RetroLane Men</h2>
+        
+        <div class = "product-layout">
+            <div class="product-photo">
+              <img src="../../Images/CM4.png"
+                  alt="Beige RetroLane Men casual sneakers with brown soles"
+                  width="350">
+        </div>
+        <section class="product-info">
+          <h1>RetroLane Men</h1>
 
-        <img src="../../Images/CM4.png"
-             alt="Beige RetroLane Men casual sneakers with brown soles"
-             width="350">
-
-        <p><strong>Price: €84.99</strong></p>
-
-        <p>
+          <p class="product-description">
             Bring classic style to your everyday outfit with RetroLane Men.
             Its sand beige suede upper pairs with cream laces
             and a brown rubber sole for a retro look.
             The padded collar provides a comfortable feel,
             while the laces allow you to adjust the fit.
         </p>
+
+        <p class="product-price">Price: €84.99</p>
 
         <h3>Product details</h3>
         <ul>
@@ -51,11 +55,36 @@
             <li>Colour: Sand beige, cream and brown</li>
             <li>Upper material: Suede</li>
             <li>Outsole material: Rubber</li>
-            <li>Available sizes: EU 40–46</li>
             <li>Fastening: Laces</li>
         </ul>
 
-        <button type="button">Add to shopping cart</button>
+        <form class="purchase-form">
+              <label for="shoe-size">Choose your size</label>
+              <select id="shoe-size" name="shoe-size" required>
+                    <option value="">Select size</option>
+                    <option value="40">EU 40</option>
+                    <option value="41">EU 41</option>
+                    <option value="42">EU 42</option>
+                    <option value="43">EU 43</option>
+                    <option value="44">EU 44</option>
+                    <option value="45">EU 45</option>
+                    <option value="46">EU 46</option>
+              </select>
+
+              <label for="quantity">Quantity</label>
+                  <input type="number"
+                  id="quantity"
+                  name="quantity"
+                  min="1"
+                  value="1"
+                  required>
+              </form>
+
+        <button type="submit" class="add-to-cart">
+            Add to shopping cart
+        </button>
+
+        <hr>
 
         <p><a href="../../Subcategories/MenCasual.html">Back to casual sneakers</a></p>
     </main>
