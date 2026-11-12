@@ -647,3 +647,7 @@ body.hs .sneaker-grid .product-image-link img {
     object-fit: contain;
     object-position: center;
 }
+
+body.hs .purchase-form input[type="number"] {
+    margin-bottom: 20px;
+}
