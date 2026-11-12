@@ -628,3 +628,22 @@ body.hs .product-info .add-to-cart {
         height: 320px;
     }
 }
+
+body.hs .sneaker-grid .product-image-link {
+    display: block;
+    width: 100%;
+    height: 500px;
+    margin-top: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--gray-bg);
+}
+
+body.hs .sneaker-grid .product-image-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    object-fit: contain;
+    object-position: center;
+}
