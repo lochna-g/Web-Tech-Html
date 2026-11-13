@@ -9,58 +9,87 @@
  <link rel="stylesheet" href="../../style.css">
     <title>AquaStride Women</title>
 </head>
-<body>
-    <header>
-        <nav class="flex justify-between items-center flex-wrap">
-            <a href="#" class="flex items-center space-x-2 mb-2 md:mb-0">
+<body class="hs">
+    <header class="site-header">
+        <nav class="site-nav"">
+            <a href="../../index.html" class="logo">
                 <img src="../../Images/HypeStep sneaker logo with motion emblem.png" alt="" width="200" height="100">
             </a>
 
-            <ul class="flex space-x-4 text-purple-800 font-semibold flex-wrap">
+            <ul class="nav-links">
                 <li><a href="../../customer.html">Profile</a></li>
                 <li><a href="../../category/women.html">Women</a></li>
                 <li><a href="../../category/men.html">Men</a></li>
-                <!-- <li><a href="../../registration.html">Registration</a></li>
-                <li><a href="../../login.html" id="cartLink">Login</a></li> -->
                 <li><a href="../../logout.html">Logout</a></li>
                 <li><a href="../../about.html">About</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <h2>AquaStride Women</h2>
-
-        <img src="../../Images/RW3.png"
+    <main class="product-details-page">
+      <div class="product-layout">
+        <div class="product-photo">
+          <img src="../../Images/RW3.png"
              alt="Teal and aqua AquaStride Women running sneakers"
              width="350">
+        </div>
 
-        <p><strong>Price: €99.99</strong></p>
+        <section class="product-info">
+          <h1>AquaStride Women</h1>
 
-        <p>
+          <p class="product-description">
             Refresh your daily runs with AquaStride Women.
             Its breathable teal mesh upper combines with light aqua
             accents for a sporty look.
             The cushioned white sole and padded collar provide
             a comfortable feel, while the laces allow you
             to adjust the fit.
-        </p>
+          </p>
 
-        <h3>Product details</h3>
-        <ul>
-            <li>Product ID: sneaker018</li>
-            <li>Category: Women</li>
-            <li>Subcategory: Running</li>
-            <li>Colour: Teal, aqua and white</li>
-            <li>Upper material: Mesh</li>
-            <li>Outsole material: Rubber</li>
-            <li>Available sizes: EU 36–42</li>
-            <li>Fastening: Laces</li>
-        </ul>
+          <p class="product-price"><strong>Price: €79.99</strong></p>
 
-        <button type="button">Add to shopping cart</button>
+          <h3>Product details</h3>
+          <ul>
+              <li>Product ID: sneaker018</li>
+              <li>Category: Women</li>
+              <li>Subcategory: Running</li>
+              <li>Colour: Teal, aqua and white</li>
+              <li>Upper material: Mesh</li>
+              <li>Outsole material: Rubber</li>
+              <li>Fastening: Laces</li>
+          </ul>
+
+        <form class="purchase-form">
+        <label for="shoe-size">Choose your size</label>
+
+        <select id="shoe-size" name="size" required>
+            <option value="" disabled selected>Select a size</option>
+            <option value="40">EU 40</option>
+            <option value="41">EU 41</option>
+            <option value="42">EU 42</option>
+            <option value="43">EU 43</option>
+            <option value="44">EU 44</option>
+            <option value="45">EU 45</option>
+            <option value="46">EU 46</option>
+        </select>
+
+        <label for="quantity">Quantity</label>
+          <input type="number"
+          id="quantity"
+          name="quantity"
+          min="1"
+          value="1"
+          required>
+        </form>
+
+        <button type="submit" class="add-to-cart">
+            Add to shopping cart
+        </button>
+        <hr>
 
         <p><a href="../../Subcategories/WomenRunning.html">Back to running sneakers</a></p>
+        </section>
+      </div>
     </main>
 </body>
 
