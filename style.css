@@ -1,97 +1,77 @@
-/* html,body{
-    margin:0;
-    padding:0;
-    font-size: 12;
-}
-body{
-    background-color: rgb(247, 247, 243);
-}
-ul{
-    text-align: justify;
-} */
- /* =====================================================================
-   HypeStep - stylesheet SCOPED to pages with <body class="hs">
-   Only about.html, customer.html and logout.html use this class, so all
-   other pages are NOT affected. To restyle another page later, add
-   class="hs" to its <body> tag (and use the same header/footer markup).
+/* =====================================================================
+   HypeStep - style.css (one file for ALL pages)
+   1 Base | 2 Layout + links | 3 Tables | 4 Forms + buttons | 5 Footer
+   6 Category + product pages | 7 Homepage | 8 Login/Registration
+   9 Responsive (all media queries together)
    ===================================================================== */
 
-
-/* ---------- 1. Base / Task 1 ---------- */
-body.hs {
-  --black: #000000;
-  --white: #ffffff;
-  --gray-bg: #f0eeed;        /* template card/footer background */
-  --field-bg: #f0f0f0;       /* template input background */
+/* ---------- 1. Base ---------- */
+:root {
+  --black: #000;
+  --white: #fff;
+  --gray-bg: #f0eeed;     /* cards, footer */
+  --field-bg: #f0f0f0;    /* input fields */
+  --hero-bg: #f2f0f1;     /* homepage hero */
   --line: rgba(0, 0, 0, 0.1);
   --muted: rgba(0, 0, 0, 0.6);
-  --accent: #ff3333;         /* template red (hover, danger) */
+  --accent: #ff3333;      /* red: hover, errors */
   --radius: 20px;
   --pill: 62px;
 }
 
-body.hs,
-body.hs *,
-body.hs *::before,
-body.hs *::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
-body.hs {
+body {
   margin: 0;
-  font-family: "Roboto", Arial, sans-serif;   /* Task 1: font-family of choice */
-  font-size: 12pt;                            /* Task 1: font-size 12 */
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 12pt;
   line-height: 1.6;
   color: var(--black);
   background: var(--white);
 }
+img { max-width: 100%; height: auto; }
 
-body.hs img { max-width: 100%; height: auto; }
-
-/* Font sizes depend on the usage of the text (Task 2) */
-body.hs h1,
-body.hs h2,
-body.hs h3,
-body.hs h4 {
+h1, h2, h3, h4 {
   font-family: "Archivo Black", "Roboto", Arial, sans-serif;
   text-transform: uppercase;
   line-height: 1.15;
   margin: 0 0 0.6em;
 }
-body.hs h1 { font-size: 2.5em; }
-body.hs h2 { font-size: 2em; }
-body.hs h3 { font-size: 1.4em; }
-body.hs h4 { font-size: 0.9em; letter-spacing: 0.15em; }
-body.hs p,
-body.hs li,
-body.hs td,
-body.hs th,
-body.hs label,
-body.hs address { font-size: 1em; }
-body.hs small,
-body.hs .form-hint,
-body.hs .site-footer,
-body.hs .announcement { font-size: 0.85em; }
+h1 { font-size: 2.5em; }
+h2 { font-size: 2em; }
+h3 { font-size: 1.4em; }
+h4 { font-size: 0.9em; letter-spacing: 0.15em; }
 
-/* Task 1: paragraphs justified, last line aligned right */
-body.hs p { text-align: justify; text-align-last: right; margin: 0 0 1em; }
+p, li, td, th, label, address { font-size: 1em; }
+small, .form-hint, .site-footer, .announcement { font-size: 0.85em; }
 
-body.hs .visually-hidden {
+/* paragraphs: justified, last line right-aligned */
+p { text-align: justify; text-align-last: right; margin: 0 0 1em; }
+/* ...except these, which are left or centered */
+.category-page p, .hero-copy p, .sneaker-grid p, .product-info p,
+.footer-inner p, .form-hint { text-align: left; text-align-last: left; }
+.announcement p, .footer-bottom p, .footer-simple p,
+.form-intro, .form-switch { text-align: center; text-align-last: center; }
+.announcement p, .footer-inner p, .footer-bottom p, .footer-simple p { margin: 0; }
+
+.visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* ---------- 2. Layout ---------- */
-body.hs .announcement {
-  background: var(--black);
-  color: var(--white);
-  text-align: center;
-  padding: 0.6em 1em;
+/* shared frame (border + rounded corners) */
+.card, .form, fieldset, .table-wrap, .product-photo, .subcategory-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
-body.hs .announcement p { margin: 0; text-align: center; text-align-last: center; font-size: 1em; }
-body.hs .announcement a { color: var(--white); text-decoration: underline; }
-body.hs .announcement a:hover { color: var(--accent); }
 
-body.hs .site-header { border-bottom: 1px solid var(--line); }
-body.hs .site-nav {
+/* ---------- 2. Layout + links ---------- */
+.announcement { background: var(--black); color: var(--white); text-align: center; padding: 0.6em 1em; }
+.announcement a { color: var(--white); text-decoration: underline; }
+.announcement a:hover { color: var(--accent); }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.site-nav {
   max-width: 1240px;
   margin: 0 auto;
   padding: 0.75em 1.5em;
@@ -101,49 +81,10 @@ body.hs .site-nav {
   flex-wrap: wrap;
   gap: 0.75em 2em;
 }
-body.hs .site-nav.centered { justify-content: center; }
-body.hs .logo img { display: block; height: 56px; width: auto; }
-body.hs .nav-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5em 1.6em;
-}
-
-body.hs main {                                   /* Task 1: center the entire content */
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2.5em 1.5em 3em;
-  text-align: center;
-}
-body.hs main > h2 { margin-bottom: 1em; }
-
-body.hs .card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5em;
-  margin-bottom: 1.5em;
-}
-body.hs .card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.5em;
-  text-align: left;
-  background: var(--white);
-}
-body.hs .card h3 { margin-bottom: 0.8em; }
-body.hs .card ul { list-style: none; margin: 0; padding: 0; }
-body.hs .card li { padding: 0.35em 0; border-bottom: 1px solid var(--line); }
-body.hs .card li:last-child { border-bottom: none; }
-body.hs address { font-style: normal; }
-
-body.hs .section { margin-bottom: 2.5em; }
-
-/* ---------- 3. Links (Task 1) ---------- */
-/* navigation links: plain, underline on hover */
-body.hs .nav-links a {
+.site-nav.centered { justify-content: center; }
+.logo img { display: block; height: 56px; width: auto; }
+.nav-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5em 1.6em; }
+.nav-links a {
   color: var(--black);
   text-decoration: none;
   font-weight: 500;
@@ -152,96 +93,45 @@ body.hs .nav-links a {
   border-bottom: 2px solid transparent;
   transition: border-color 0.2s, color 0.2s;
 }
-body.hs .nav-links a:hover,
-body.hs .nav-links a:focus-visible {
-  border-bottom-color: var(--black);
-}
+.nav-links a:hover, .nav-links a:focus-visible { border-bottom-color: var(--black); }
 
-/* links inside the content: underlined, turn red on hover */
-body.hs main a:not(.button) {
-  color: var(--black);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s;
-}
-body.hs main a:not(.button):hover,
-body.hs main a:not(.button):focus-visible {
-  color: var(--accent);
-  text-decoration-thickness: 2px;
-}
+main { max-width: 900px; margin: 0 auto; padding: 2.5em 1.5em 3em; text-align: center; }
+main > h2 { margin-bottom: 1em; }
+main a:not(.button) { color: var(--black); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
+main a:not(.button):hover, main a:not(.button):focus-visible { color: var(--accent); text-decoration-thickness: 2px; }
 
-/* footer links: gray, black on hover */
-body.hs .site-footer a { color: var(--muted); text-decoration: none; }
-body.hs .site-footer a:hover,
-body.hs .site-footer a:focus-visible { color: var(--black); text-decoration: underline; }
+.section { margin-bottom: 2.5em; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5em; margin-bottom: 1.5em; }
+.card { padding: 1.5em; text-align: left; background: var(--white); }
+.card h3 { margin-bottom: 0.8em; }
+.card ul { list-style: none; margin: 0; padding: 0; }
+.card li { padding: 0.35em 0; border-bottom: 1px solid var(--line); }
+.card li:last-child { border-bottom: none; }
+address { font-style: normal; }
 
-/* ---------- 4. Tables (Task 1) ---------- */
-body.hs .table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-body.hs table { width: 100%; border-collapse: collapse; text-align: left; }
-body.hs th,
-body.hs td { padding: 0.8em 1em; border-bottom: 1px solid var(--line); }
-body.hs th { background: #d9d9d9; font-weight: 700; }        /* light gray headers */
-body.hs tr:last-child td { border-bottom: none; }
-body.hs tbody tr:hover td { background: var(--gray-bg); }
+.gif-box { max-width: 360px; margin: 0 auto 1.5em; }
+.link-list { list-style: none; margin: 1.5em 0 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 1em; }
 
-/* ---------- 5. FORMS (Task 2) ---------- */
+/* ---------- 3. Tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 0.8em 1em; border-bottom: 1px solid var(--line); }
+th { background: #d9d9d9; font-weight: 700; }   /* light gray headers */
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--gray-bg); }
 
-/* uniform font-face: form controls do not inherit the font by default */
-body.hs input,
-body.hs select,
-body.hs textarea,
-body.hs button,
-body.hs label,
-body.hs legend {
-  font-family: inherit;
-}
+/* ---------- 4. Forms + buttons ---------- */
+input, select, textarea, button { font-family: inherit; }   /* form controls do not inherit the font by default */
 
-/* frame + spacing of a form */
-body.hs .form {
-  max-width: 460px;
-  margin: 1.25em auto;
-  padding: 1.75em;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-align: left;
-}
-body.hs fieldset {
-  margin: 0 0 1.5em;
-  padding: 1.25em 1.25em 0.5em;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-body.hs legend {
-  padding: 0 0.6em;
-  font-size: 1.1em;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-body.hs .form-row { margin-bottom: 1.1em; }
+.form { max-width: 460px; margin: 1.25em auto; padding: 1.75em; background: var(--white); text-align: left; }
+fieldset { margin: 0 0 1.5em; padding: 1.25em 1.25em 0.5em; }
+legend { padding: 0 0.6em; font-size: 1.1em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.form-row { margin-bottom: 1.1em; }
+label { display: block; margin: 0 0 0.4em 0.4em; font-weight: 500; }
 
-body.hs label {
-  display: block;
-  margin: 0 0 0.4em 0.4em;
-  font-size: 1em;
-  font-weight: 500;
-}
-
-/* text fields: pill shape and gray fill like the template's search bar */
-body.hs input[type="text"],
-body.hs input[type="password"],
-body.hs input[type="email"],
-body.hs input[type="tel"],
-body.hs input[type="number"],
-body.hs input[type="search"],
-body.hs select,
-body.hs textarea {
+/* text fields: pill shape, gray fill */
+input:is([type=text], [type=password], [type=email], [type=tel], [type=number], [type=search]),
+select, textarea {
   display: block;
   width: 100%;
   padding: 0.8em 1.2em;
@@ -252,45 +142,25 @@ body.hs textarea {
   border-radius: var(--pill);
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
-body.hs textarea { border-radius: var(--radius); min-height: 7em; resize: vertical; }
-
-body.hs input::placeholder,
-body.hs textarea::placeholder { color: var(--muted); }
-body.hs input:hover,
-body.hs select:hover,
-body.hs textarea:hover { border-color: rgba(0, 0, 0, 0.35); }
-body.hs input:focus,
-body.hs select:focus,
-body.hs textarea:focus {
+textarea { border-radius: var(--radius); min-height: 7em; resize: vertical; }
+::placeholder { color: var(--muted); }
+:is(input, select, textarea):hover { border-color: rgba(0, 0, 0, 0.35); }
+:is(input, select, textarea):focus {
   outline: none;
   background: var(--white);
   border-color: var(--black);
   box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
 }
-body.hs input:disabled,
-body.hs select:disabled,
-body.hs textarea:disabled {
-  opacity: 0.5; cursor: not-allowed;
-}
-body.hs input:invalid:not(:placeholder-shown) { border-color: var(--accent); }
+:is(input, select, textarea):disabled { opacity: 0.5; cursor: not-allowed; }
+input:invalid:not(:placeholder-shown) { border-color: var(--accent); }
+input[type=checkbox], input[type=radio] { width: 1.1em; height: 1.1em; margin-right: 0.5em; accent-color: var(--black); }
 
-body.hs input[type="checkbox"],
-body.hs input[type="radio"] {
-  width: 1.1em; height: 1.1em; margin-right: 0.5em; accent-color: var(--black);
-}
+.form-hint { display: block; margin: 0.4em 0 0 0.6em; color: var(--muted); }
+.form-actions { margin: 0; text-align: center; }
+.button-full { width: 100%; }
 
-body.hs .form-hint {
-  display: block;
-  margin: 0.4em 0 0 0.6em;
-  color: var(--muted);
-  text-align: left;
-  text-align-last: left;
-}
-body.hs .form-actions { margin: 0; text-align: center; }
-
-/* buttons: black pills like the template */
-body.hs button,
-body.hs .button {
+/* buttons: black pills */
+button, .button {
   display: inline-block;
   padding: 0.8em 2em;
   font-size: 1em;
@@ -303,351 +173,210 @@ body.hs .button {
   cursor: pointer;
   transition: background 0.2s, color 0.2s, transform 0.1s;
 }
-body.hs button:hover,
-body.hs .button:hover { background: #333; border-color: #333; }
-body.hs button:active,
-body.hs .button:active { transform: translateY(1px); }
-body.hs button:focus-visible,
-body.hs .button:focus-visible {
-  outline: 3px solid rgba(0, 0, 0, 0.3); outline-offset: 2px;
-}
-body.hs .button-outline { color: var(--black); background: var(--white); }
-body.hs .button-outline:hover { color: var(--white); background: var(--black); border-color: var(--black); }
-body.hs main a.button { color: var(--white); text-decoration: none; }
-body.hs main a.button-outline { color: var(--black); }
-body.hs main a.button-outline:hover { color: var(--white); }
+button:hover, .button:hover { background: #333; border-color: #333; }
+button:active, .button:active { transform: translateY(1px); }
+button:focus-visible, .button:focus-visible { outline: 3px solid rgba(0, 0, 0, 0.3); outline-offset: 2px; }
+.button-outline { color: var(--black); background: var(--white); }
+.button-outline:hover { color: var(--white); background: var(--black); border-color: var(--black); }
 
 /* dangerous action (delete account) */
-body.hs .form-danger { background: #fff5f5; border-color: #f4b8b8; }
-body.hs .btn-danger { color: var(--accent); background: var(--white); border-color: var(--accent); }
-body.hs .btn-danger:hover { color: var(--white); background: var(--accent); border-color: var(--accent); }
+.form-danger { background: #fff5f5; border-color: #f4b8b8; }
+.btn-danger { color: var(--accent); background: var(--white); border-color: var(--accent); }
+.btn-danger:hover { color: var(--white); background: var(--accent); border-color: var(--accent); }
 
-/* ---------- 6. Newsletter banner + footer ---------- */
-body.hs .site-footer {
-  position: relative;
-  margin-top: 6em;
-  padding: 7em 1.5em 1.5em;
-  background: var(--gray-bg);
-  text-align: left;
-}
-body.hs .newsletter {
+/* ---------- 5. Footer (with newsletter banner) ---------- */
+.site-footer { position: relative; margin-top: 6em; padding: 7em 1.5em 1.5em; background: var(--gray-bg); text-align: left; }
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--black); text-decoration: underline; }
+
+.newsletter {
   position: absolute;
-  top: 0; left: 50%;
+  top: 0;
+  left: 50%;
   transform: translate(-50%, -50%);
   width: min(1100px, calc(100% - 3em));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5em 2.5em;
   flex-wrap: wrap;
+  gap: 1.5em 2.5em;
   padding: 2.25em 2.5em;
   color: var(--white);
   background: var(--black);
   border-radius: var(--radius);
 }
-body.hs .newsletter h3 { flex: 1 1 280px; margin: 0; font-size: 1.8em; }
-body.hs .newsletter form {
-  flex: 1 1 280px;
-  display: flex; flex-direction: column; gap: 0.75em;
-}
-body.hs .newsletter input[type="email"] { background: var(--white); }
-body.hs .newsletter input[type="email"]:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45); }
-body.hs .newsletter button { color: var(--black); background: var(--white); border-color: var(--white); }
-body.hs .newsletter button:hover { color: var(--white); background: transparent; border-color: var(--white); }
+.newsletter h3 { flex: 1 1 280px; margin: 0; font-size: 1.8em; }
+.newsletter form { flex: 1 1 280px; display: flex; flex-direction: column; gap: 0.75em; }
+.newsletter input[type=email] { background: var(--white); }
+.newsletter input[type=email]:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45); }
+.newsletter button { color: var(--black); background: var(--white); border-color: var(--white); }
+.newsletter button:hover { color: var(--white); background: transparent; border-color: var(--white); }
 
-body.hs .footer-inner {
-  max-width: 1100px;
+.footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 2em; }
+.footer-inner p { color: var(--muted); }
+.footer-inner ul { list-style: none; margin: 0; padding: 0; }
+.footer-inner li { margin-bottom: 0.6em; }
+.footer-brand { font-family: "Archivo Black", Arial, sans-serif; font-size: 1.6em; margin-bottom: 0.4em; }
+.footer-bottom { max-width: 1100px; margin: 2em auto 0; padding-top: 1.2em; border-top: 1px solid var(--line); text-align: center; color: var(--muted); }
+
+/* simple footer (login/registration): one line, no newsletter */
+.site-footer.footer-simple { margin-top: 0; padding: 1.5em; text-align: center; color: var(--muted); }
+
+/* ---------- 6. Category + product pages ---------- */
+main.category-page, main.product-list-page, main.product-detail-page { max-width: 1240px; text-align: left; }
+
+/* two-column grids (one column on small screens, see section 9) */
+.subcategory-grid, .sneaker-grid, .product-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* category (men / women) */
+.subcategory-grid { gap: 24px; margin-top: 32px; }
+.category-page p { color: var(--muted); }
+.category-page .category-intro { font-size: 1.2em; color: #666; line-height: 1.6; margin: 12px 0 32px; }
+main a.subcategory-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px;
+  background: var(--gray-bg);
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+main a.subcategory-card:hover, main a.subcategory-card:focus-visible { color: var(--black); background: #e5e2e0; transform: translateY(-4px); }
+.subcategory-number { margin-bottom: 32px; color: var(--muted); }
+.subcategory-action { display: inline-block; margin-top: auto; padding: 12px 24px; border-radius: var(--pill); background: var(--black); color: var(--white); }
+.subcategory-card img { display: block; width: 100%; height: 450px; object-fit: contain; margin-bottom: 20px; border-radius: 12px; }
+
+/* product list */
+.sneaker-grid { gap: 32px 24px; list-style: none; padding: 0; margin: 32px 0; }
+.sneaker-grid li { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.sneaker-grid img { display: block; width: 100%; height: 300px; padding: 12px; object-fit: cover; background: var(--gray-bg); border-radius: var(--radius); }
+.sneaker-grid h3 { margin: 16px 0 8px; font-size: 1.15em; text-transform: none; }
+.sneaker-grid p { margin: 0 0 12px; font-size: 1.2em; font-weight: 700; }
+.sneaker-grid a { margin-top: auto; }
+.sneaker-grid .product-image-link { display: block; width: 100%; height: 500px; margin-top: 0; overflow: hidden; background: var(--gray-bg); border-radius: var(--radius); }
+.sneaker-grid .product-image-link img { height: 100%; padding: 0; object-fit: contain; object-position: center; }
+
+/* product detail */
+.product-layout { align-items: start; gap: 40px; margin-top: 28px; }
+.product-photo { padding: 9px; }
+.product-photo img { display: block; width: 100%; height: 300px; object-fit: contain; }
+.product-info { min-width: 0; }
+.product-info h1 { font-size: 2.2em; }
+.product-info h2 { margin-top: 28px; font-size: 1.2em; }
+.product-info .product-price { margin: 16px 0; font-size: 1.4em; font-weight: 700; }
+.product-info .add-to-cart { width: 100%; }
+.product-description { color: var(--muted); line-height: 1.8; }
+.product-specifications { list-style: none; padding: 0; margin: 0 0 28px; }
+.product-specifications li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.product-specifications strong { margin-right: 12px; }
+.purchase-form input[type=number] { margin-bottom: 20px; }
+
+/* ---------- 7. Homepage (<body class="home">) ---------- */
+.home .site-header { border-bottom: 0; }
+.home .site-nav { gap: 1em 2.25em; }
+.home .nav-links { gap: 0.5em 1.4em; }
+main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
+
+/* header: search bar + icons */
+.header-search { position: relative; flex: 1 1 220px; min-width: 180px; max-width: 580px; margin: 0; }
+.header-search svg {
+  position: absolute;
+  top: 50%;
+  left: 1.1em;
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: -0.625em;
+  color: var(--muted);
+  pointer-events: none;
+}
+.header-search input[type=search] { padding-left: 3.2em; }
+.nav-icons { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.1em; }
+.nav-icons a { display: flex; color: var(--black); transition: color 0.2s; }
+.nav-icons a:hover, .nav-icons a:focus-visible { color: var(--muted); }
+
+/* hero */
+.hero { background: var(--hero-bg); }
+.hero-inner {
+  max-width: 1240px;
   margin: 0 auto;
+  padding: 0 1.5em;
   display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 2em;
 }
-body.hs .footer-inner p { margin: 0; text-align: left; text-align-last: left; font-size: 1em; color: var(--muted); }
-body.hs .footer-inner ul { list-style: none; margin: 0; padding: 0; }
-body.hs .footer-inner li { margin-bottom: 0.6em; font-size: 1em; }
-body.hs .footer-brand { font-family: "Archivo Black", Arial, sans-serif; font-size: 1.6em; margin-bottom: 0.4em; }
-body.hs .footer-bottom {
-  max-width: 1100px;
-  margin: 2em auto 0;
-  padding-top: 1.2em;
-  border-top: 1px solid var(--line);
-  text-align: center;
-  color: var(--muted);
-}
-body.hs .footer-bottom p { margin: 0; text-align: center; text-align-last: center; font-size: 1em; }
+.hero-copy { align-self: center; padding: 6rem 0 4.5rem; }
+.hero h1 { margin: 0 0 2rem; font-size: clamp(2.5rem, 5.2vw, 4rem); line-height: 1; }
+.hero-copy p { max-width: 34rem; margin: 0 0 2rem; font-size: 1rem; color: var(--muted); }
+.hero a.button { width: min(100%, 13rem); margin-bottom: 3rem; padding: 1rem 0; font-size: 1rem; text-align: center; }
 
-/* GIF on the logout page */
-body.hs .gif-box { max-width: 360px; margin: 0 auto 1.5em; }
-body.hs .link-list {
-  list-style: none; margin: 1.5em 0 0; padding: 0;
-  display: flex; justify-content: center; flex-wrap: wrap; gap: 1em;
-}
+.hero-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 0; }
+.hero-stats li { padding: 0 2rem; }
+.hero-stats li:first-child { padding-left: 0; }
+.hero-stats li + li { border-left: 1px solid var(--line); }
+.hero-stats strong { display: block; font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
+.hero-stats span { display: block; font-size: 1rem; color: var(--muted); }
 
-/* ---------- 7. Responsive ---------- */
+.hero-visual { position: relative; min-height: 22rem; display: flex; align-items: flex-end; justify-content: center; }
+.hero-visual img { display: block; width: 100%; max-height: 38rem; object-fit: contain; object-position: center bottom; }
+.sparkle { position: absolute; fill: var(--black); }
+.sparkle-lg { width: 6.5rem; height: 6.5rem; left: -1rem; top: 38%; }
+.sparkle-sm { width: 3.5rem; height: 3.5rem; right: 4%; top: 12%; }
+
+/* black brands strip */
+.brands { background: var(--black); color: var(--white); }
+.brands-list {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+}
+.brands-list li { font-size: 2rem; line-height: 1; white-space: nowrap; }
+.brand-a, .brand-c { font-family: "Archivo Black", Arial, sans-serif; letter-spacing: 0.02em; }
+.brand-c { letter-spacing: 0.12em; }
+.brand-b { font-weight: 700; font-style: italic; letter-spacing: -0.03em; }
+.brand-d { font-weight: 300; letter-spacing: -0.01em; }
+
+/* ---------- 8. Login + Registration (<body class="auth">) ---------- */
+/* page = header / main / footer stacked; main takes the free space and centers the form */
+.auth { min-height: 100vh; display: flex; flex-direction: column; }
+.auth main { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
+.auth .form { width: 100%; margin: 0; }
+.auth .form h1 { margin-bottom: 0.3em; font-size: 1.8em; text-align: center; }
+.form-intro { margin-bottom: 1.5em; color: var(--muted); }
+.form-switch { margin: 1.25em 0 0; }
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { padding: 3rem 0 2rem; }
+  .hero-visual { min-height: 18rem; }
+  .sparkle-lg { width: 4.5rem; height: 4.5rem; left: 0; }
+  .sparkle-sm { width: 2.5rem; height: 2.5rem; }
+  .brands-list { justify-content: center; }
+}
 @media (max-width: 800px) {
-
-  body.hs .footer-inner { grid-template-columns: 1fr 1fr; }
-  body.hs .site-footer { padding-top: 11em; }
-
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .site-footer { padding-top: 11em; }
+  .product-layout { grid-template-columns: 1fr; }
+  .product-photo img { height: 320px; }
+}
+@media (max-width: 600px) {
+  .subcategory-grid, .sneaker-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
-
-  body.hs .footer-inner { grid-template-columns: 1fr; }
-  body.hs .site-nav { justify-content: center; }
-  body.hs .newsletter { padding: 1.75em 1.5em; }
-  body.hs .form { padding: 1.25em; }
-
-}
-
-/* Men and Women category pages */
-
-body.hs main.category-page {
-    max-width: 1240px;
-    text-align: left;
-}
-
-body.hs .category-page p {
-    text-align: left;
-    text-align-last: left;
-    color: var(--muted);
-}
-
-body.hs .subcategory-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 32px;
-}
-
-body.hs main a.subcategory-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 32px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--gray-bg);
-    text-decoration: none;
-    transition: background-color 0.2s, transform 0.2s;
-}
-
-body.hs .subcategory-number {
-    margin-bottom: 32px;
-    color: var(--muted);
-}
-
-body.hs .subcategory-card h2 {
-    font-size: 2em;
-}
-
-body.hs .subcategory-action {
-    display: inline-block;
-    margin-top: auto;
-    padding: 12px 24px;
-    border-radius: var(--pill);
-    background: var(--black);
-    color: var(--white);
-}
-
-body.hs main a.subcategory-card:hover,
-body.hs main a.subcategory-card:focus-visible {
-    color: var(--black);
-    background: #e5e2e0;
-    transform: translateY(-4px);
-}
-
-@media (max-width: 600px) {
-    body.hs .subcategory-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-body.hs .category-page .category-intro {
-    font-size: 1.2em;
-    color: #666;
-    line-height: 1.6;
-    margin-top: 12px;
-    margin-bottom: 32px;
-}
-
-body.hs .subcategory-card img {
-    display: block;
-    width: 100%;
-    height: 450px;
-    object-fit: contain;
-    margin-bottom: 20px;
-    border-radius: 12px;
-}
-
-/* Product lists */
-
-body.hs main.product-list-page {
-    max-width: 1240px;
-    text-align: left;
-}
-
-body.hs .sneaker-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
-    list-style: none;
-    padding: 0;
-    margin: 32px 0;
-}
-
-body.hs .sneaker-grid li {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-}
-
-body.hs .sneaker-grid img {
-    display: block;
-    width: 100%;
-    height: 300px;
-    padding: 12px;
-    object-fit: cover;
-    background: var(--gray-bg);
-    border-radius: 20px;
-}
-
-body.hs .sneaker-grid h3 {
-    margin: 16px 0 8px;
-    font-size: 1.15em;
-    text-transform: none;
-}
-
-body.hs .sneaker-grid p {
-    margin: 0 0 12px;
-    font-size: 1.2em;
-    font-weight: 700;
-    text-align: left;
-    text-align-last: left;
-}
-
-body.hs .sneaker-grid a {
-    margin-top: auto;
-}
-
-@media (max-width: 900px) {
-    body.hs .sneaker-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    body.hs .sneaker-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Product detail pages */
-
-body.hs main.product-detail-page {
-    max-width: 1240px;
-    text-align: left;
-}
-
-body.hs .product-layout {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 40px;
-    margin-top: 28px;
-}
-
-body.hs .product-photo {
-    padding: 9px;
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-}
-
-body.hs .product-photo img {
-    display: block;
-    width: 100%;
-    height: 300px;
-    object-fit: contain;
-}
-
-body.hs .product-info {
-    min-width: 0;
-}
-
-body.hs .product-info h1 {
-    font-size: 2.2em;
-}
-
-body.hs .product-info p {
-    text-align: left;
-    text-align-last: left;
-}
-
-body.hs .product-info .product-price {
-    margin: 16px 0;
-    font-size: 1.4em;
-    font-weight: 700;
-}
-
-body.hs .product-description {
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-body.hs .product-info h2 {
-    margin-top: 28px;
-    font-size: 1.2em;
-}
-
-body.hs .product-specifications {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 28px;
-}
-
-body.hs .product-specifications li {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-body.hs .product-specifications strong {
-    margin-right: 12px;
-}
-
-body.hs .product-info .add-to-cart {
-    width: 100%;
-}
-
-@media (max-width: 800px) {
-    body.hs .product-layout {
-        grid-template-columns: 1fr;
-    }
-
-    body.hs .product-photo img {
-        height: 320px;
-    }
-}
-
-body.hs .sneaker-grid .product-image-link {
-    display: block;
-    width: 100%;
-    height: 500px;
-    margin-top: 0;
-    overflow: hidden;
-    border-radius: 20px;
-    background: var(--gray-bg);
-}
-
-body.hs .sneaker-grid .product-image-link img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    object-fit: contain;
-    object-position: center;
-}
-
-body.hs .purchase-form input[type="number"] {
-    margin-bottom: 20px;
+  .footer-inner { grid-template-columns: 1fr; }
+  .site-nav { justify-content: center; }
+  .newsletter { padding: 1.75em 1.5em; }
+  .form { padding: 1.25em; }
+  .hero a.button { width: 100%; }
+  .hero-stats li { padding: 0 1.25rem; }
+  .hero-stats li:first-child { padding-left: 0; }
+  .hero-stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .hero-stats strong { font-size: 2rem; }
+  .brands-list li { font-size: 1.5rem; }
 }

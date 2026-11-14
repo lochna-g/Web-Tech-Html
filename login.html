@@ -1,47 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="style.css">
-    <title>login form</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – HypeStep</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <form action="" method="post">
-        <h1>Please login!<span style='font-size: 40px'>&#128521;</span></h1>
-        <div>
 
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="logform" placeholder="htmldeveloper" required>
-            
-        </div>
-        <br>
-        <div>
+<!-- "hs" = your main style, "auth" = the extra styles for login/registration -->
+<body class="hs auth">
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="logform" placeholder="give password" required>
-        </div>
-        <br>
-        <div>
-            <button type="submit">Submit</button>
-            <br>
-            
-            <p>
+  <!-- ===== Simple header ===== -->
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/index.html" class="logo">
+        <img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home">
+      </a>
 
-                <span>First time here?</span>
-                <button type="button" onclick="location.href ='/registration.html'" > Register</button>
-            </p>
-           <p>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/category/women.html">Women</a></li>
+        <li><a href="/category/men.html">Men</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
 
-               <button type="button" onclick="location.href ='/index.html'" > Home</button>
-           </p>
-        </div>
+  <!-- ===== The form in the middle ===== -->
+  <main>
+    <form class="form" action="" method="post">
+      <h1>Log in</h1>
+      <p class="form-intro">Welcome back! Please enter your details.</p>
 
+      <div class="form-row">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="htmldeveloper" required>
+      </div>
 
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      </div>
 
+      <div class="form-actions">
+        <button type="submit" class="button-full">Log in</button>
+      </div>
+
+      <!-- a normal link instead of a button with onclick (that would be JavaScript) -->
+      <p class="form-switch">First time here? <a href="/registration.html">Register</a></p>
     </form>
+  </main>
+
+  <!-- ===== Simple footer ===== -->
+  <footer class="site-footer footer-simple">
+    <p>HypeStep © 2026. All rights reserved.</p>
+  </footer>
+
 </body>
 </html>

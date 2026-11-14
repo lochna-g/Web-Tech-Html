@@ -1,53 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="style.css">
-    <title>Registration form</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration – HypeStep</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <form action="" method="post">
-        <h1>Please enter your details to register!<span style='font: size 40px;;'>&#129319;</span></h1>
-        <div>
 
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="regform" placeholder="htmldeveloper" required>
-            
-        </div>
-        <br>
-        <div>
+<!-- "hs" = your main style, "auth" = the extra styles for login/registration -->
+<body class="hs auth">
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="regform" placeholder="give password" required>
-        </div>
-        <br>
-        <div>
+  <!-- ===== Simple header ===== -->
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/index.html" class="logo">
+        <img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home">
+      </a>
 
-            <label for="confirmpass" >Confirm Password:</label>
-            <input type="text" id="confirmpass" name="regform" placeholder="give pass again" required>
-        </div>
-        <br>
-        <div>
-            <button type="submit">Submit</button>
-            <br>
-        <p>
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/category/women.html">Women</a></li>
+        <li><a href="/category/men.html">Men</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
 
-            <span>Already have an account?</span>
-            <button type="button" onclick="location.href ='/login.html'" > Login</button>
-        </p>
-             <p>
+  <!-- ===== The form in the middle ===== -->
+  <main>
+    <form class="form" action="" method="post">
+      <h1>Create account</h1>
+      <p class="form-intro">Enter your details to register.</p>
 
-               <button type="button" onclick="location.href ='/index.html'" > Home</button>
-           </p>
+      <div class="form-row">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="htmldeveloper" required>
+      </div>
 
-        </div>
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Choose a password" minlength="8" required>
+        <small class="form-hint">At least 8 characters.</small>
+      </div>
 
+      <div class="form-row">
+        <label for="confirmpass">Confirm password</label>
+        <input type="password" id="confirmpass" name="confirmpass" placeholder="Enter the password again" required>
+      </div>
 
+      <div class="form-actions">
+        <button type="submit" class="button-full">Register</button>
+      </div>
 
+      <!-- a normal link instead of a button with onclick (that would be JavaScript) -->
+      <p class="form-switch">Already have an account? <a href="/login.html">Log in</a></p>
     </form>
+  </main>
+
+  <!-- ===== Simple footer ===== -->
+  <footer class="site-footer footer-simple">
+    <p>HypeStep © 2026. All rights reserved.</p>
+  </footer>
+
 </body>
 </html>
