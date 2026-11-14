@@ -1,11 +1,4 @@
-/* =====================================================================
-   HypeStep - style.css (one file for ALL pages)
-   1 Base | 2 Layout + links | 3 Tables | 4 Forms + buttons | 5 Footer
-   6 Category + product pages | 7 Homepage | 8 Login/Registration
-   9 Responsive (all media queries together)
-   ===================================================================== */
 
-/* ---------- 1. Base ---------- */
 :root {
   --black: #000;
   --white: #fff;
@@ -256,7 +249,7 @@ main a.subcategory-card:hover, main a.subcategory-card:focus-visible { color: va
 .sneaker-grid .product-image-link { display: block; width: 100%; height: 500px; margin-top: 0; overflow: hidden; background: var(--gray-bg); border-radius: var(--radius); }
 .sneaker-grid .product-image-link img { height: 100%; padding: 0; object-fit: contain; object-position: center; }
 
-/* product detail */
+
 .product-layout { align-items: start; gap: 40px; margin-top: 28px; }
 .product-photo { padding: 9px; }
 .product-photo img { display: block; width: 100%; height: 300px; object-fit: contain; }
@@ -271,13 +264,12 @@ main a.subcategory-card:hover, main a.subcategory-card:focus-visible { color: va
 .product-specifications strong { margin-right: 12px; }
 .purchase-form input[type=number] { margin-bottom: 20px; }
 
-/* ---------- 7. Homepage (<body class="home">) ---------- */
+/* hompage */
 .home .site-header { border-bottom: 0; }
 .home .site-nav { gap: 1em 2.25em; }
 .home .nav-links { gap: 0.5em 1.4em; }
 main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
 
-/* header: search bar + icons */
 .header-search { position: relative; flex: 1 1 220px; min-width: 180px; max-width: 580px; margin: 0; }
 .header-search svg {
   position: absolute;
@@ -294,7 +286,7 @@ main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
 .nav-icons a { display: flex; color: var(--black); transition: color 0.2s; }
 .nav-icons a:hover, .nav-icons a:focus-visible { color: var(--muted); }
 
-/* hero */
+
 .hero { background: var(--hero-bg); }
 .hero-inner {
   max-width: 1240px;
@@ -318,11 +310,28 @@ main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
 
 .hero-visual { position: relative; min-height: 22rem; display: flex; align-items: flex-end; justify-content: center; }
 .hero-visual img { display: block; width: 100%; max-height: 38rem; object-fit: contain; object-position: center bottom; }
-.sparkle { position: absolute; fill: var(--black); }
-.sparkle-lg { width: 6.5rem; height: 6.5rem; left: -1rem; top: 38%; }
-.sparkle-sm { width: 3.5rem; height: 3.5rem; right: 4%; top: 12%; }
+.sparkle {
+    fill: #fff700;
+    filter: drop-shadow(0 0 5px rgba(245, 213, 30, 0.677));
+    
+}
+.sparkle-lg {
+    position: absolute;
+    width: 6.5rem;
+    height: 6.5rem;
+    left: 15%;
+    top: 35%;
+}
 
-/* black brands strip */
+.sparkle-sm {
+    position: absolute;
+    width: 3.5rem;
+    height: 3.5rem;
+    right: 18%;
+    top: 15%;
+}
+
+
 .brands { background: var(--black); color: var(--white); }
 .brands-list {
   max-width: 1240px;
@@ -341,42 +350,10 @@ main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
 .brand-b { font-weight: 700; font-style: italic; letter-spacing: -0.03em; }
 .brand-d { font-weight: 300; letter-spacing: -0.01em; }
 
-/* ---------- 8. Login + Registration (<body class="auth">) ---------- */
-/* page = header / main / footer stacked; main takes the free space and centers the form */
+/* login plus reg  */
 .auth { min-height: 100vh; display: flex; flex-direction: column; }
 .auth main { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; }
 .auth .form { width: 100%; margin: 0; }
 .auth .form h1 { margin-bottom: 0.3em; font-size: 1.8em; text-align: center; }
 .form-intro { margin-bottom: 1.5em; color: var(--muted); }
 .form-switch { margin: 1.25em 0 0; }
-
-/* ---------- 9. Responsive ---------- */
-@media (max-width: 900px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 0; }
-  .hero-copy { padding: 3rem 0 2rem; }
-  .hero-visual { min-height: 18rem; }
-  .sparkle-lg { width: 4.5rem; height: 4.5rem; left: 0; }
-  .sparkle-sm { width: 2.5rem; height: 2.5rem; }
-  .brands-list { justify-content: center; }
-}
-@media (max-width: 800px) {
-  .footer-inner { grid-template-columns: 1fr 1fr; }
-  .site-footer { padding-top: 11em; }
-  .product-layout { grid-template-columns: 1fr; }
-  .product-photo img { height: 320px; }
-}
-@media (max-width: 600px) {
-  .subcategory-grid, .sneaker-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .footer-inner { grid-template-columns: 1fr; }
-  .site-nav { justify-content: center; }
-  .newsletter { padding: 1.75em 1.5em; }
-  .form { padding: 1.25em; }
-  .hero a.button { width: 100%; }
-  .hero-stats li { padding: 0 1.25rem; }
-  .hero-stats li:first-child { padding-left: 0; }
-  .hero-stats li:nth-child(3) { padding-left: 0; border-left: 0; }
-  .hero-stats strong { font-size: 2rem; }
-  .brands-list li { font-size: 1.5rem; }
-}
