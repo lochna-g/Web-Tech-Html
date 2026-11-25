@@ -1,0 +1,34 @@
+/* Task 2: dark mode + vertical layout. Works by overriding the variables from style.css.
+   Remove the class "dark" / "vertical" from <html> and the original style is back. */
+html.dark {
+  --black: #f4f4f4;                 /* foreground becomes bright */
+  --white: #121212;                 /* background becomes dark */
+  --gray-bg: #1f1f1f;
+  --field-bg: #2a2a2a;
+  --hero-bg: #1a1a1a;
+  --line: rgba(255, 255, 255, 0.18);
+  --muted: rgba(255, 255, 255, 0.7);
+  --accent: #ff5c5c;
+  color-scheme: dark;
+}
+/* values that are hard-coded in style.css */
+html.dark th { background: #2e2e2e; }
+html.dark button:hover, html.dark .button:hover { background: #cfcfcf; border-color: #cfcfcf; }
+html.dark .form-danger { background: #2b1818; border-color: #7a3030; }
+html.dark main a.subcategory-card:hover { background: #2a2a2a; }
+html.dark .category-page .category-intro { color: #bbb; }
+html.dark .logo img { background: #fff; border-radius: 12px; padding: 4px 8px; }  /* keeps the dark logo readable */
+
+/* theme toggle buttons injected by theme.js */
+.theme-controls { display: flex; gap: 0.5em; list-style: none; margin: 0; padding: 0; }
+.theme-controls button { padding: 0.35em 1em; font-size: 0.85em; }
+.theme-floating { position: fixed; right: 1em; bottom: 1em; z-index: 50; }
+
+/* vertical (smartphone) layout */
+html.vertical main, html.vertical main.category-page,
+html.vertical main.product-list-page, html.vertical main.product-detail-page { max-width: 480px; }
+html.vertical .site-nav { flex-direction: column; align-items: center; gap: 1em; }
+html.vertical .nav-links { flex-direction: column; align-items: center; }
+html.vertical .subcategory-grid, html.vertical .sneaker-grid,
+html.vertical .product-layout, html.vertical .footer-inner, html.vertical .card-grid { grid-template-columns: 1fr; }
+html.vertical .newsletter { flex-direction: column; }

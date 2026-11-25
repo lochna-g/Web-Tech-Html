@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <script src="js/theme.js"></script>
+  <script src="js/extras.js" defer></script>
+  <title>Shopping Cart - HypeStep</title>
+</head>
+<body class="hs">
+  <div class="announcement">
+    <p>Sign up and get 20% off your first order. <a href="registration.html">Sign Up Now</a></p>
+  </div>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" class="logo"><img src="Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
+      <ul class="nav-links">
+        <li><a href="customer.html">Profile</a></li>
+        <li><a href="category/women.html">Women</a></li>
+        <li><a href="category/men.html">Men</a></li>
+        <li><a href="shopppingcart.html" aria-current="page">Cart</a></li>
+        <li><a href="logout.html">Logout</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Your shopping cart</h2>
+
+    <section class="section">
+      <h3>Items</h3>
+      <!-- Sample data; real cart data comes later -->
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Items in your cart</caption>
+          <thead>
+            <tr><th scope="col">Product</th><th scope="col">Size</th><th scope="col">Quantity</th><th scope="col">Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CloudRush Men</td><td>42</td><td>1</td><td>&euro; 79.99</td></tr>
+            <tr><td>SandStreet Men</td><td>42</td><td>1</td><td>&euro; 79.99</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Cart total: &euro; 159.98</strong></p>
+    </section>
+
+    <!-- Task 4 (part 2): uses applyDiscountCode() and calculateShipping() from js/extras.js -->
+    <section class="section" aria-labelledby="extras-title">
+      <h3 id="extras-title">Discount code &amp; shipping</h3>
+      <form id="extras-form" class="form">
+        <div class="form-row">
+          <label for="extras-price">Order total (&euro;)</label>
+          <input type="number" id="extras-price" min="0" step="0.01" value="159.98" required>
+        </div>
+        <div class="form-row">
+          <label for="extras-code">Discount code</label>
+          <input type="text" id="extras-code" placeholder="e.g. WELCOME20">
+          <small class="form-hint">Try WELCOME20, SNEAK10 or HYPE5.</small>
+        </div>
+        <div class="form-row">
+          <label for="extras-region">Shipping to</label>
+          <select id="extras-region">
+            <option value="de">Germany</option>
+            <option value="eu">Other EU country</option>
+            <option value="world">Rest of the world</option>
+          </select>
+        </div>
+        <div class="form-actions"><button type="submit" class="button-full">Calculate</button></div>
+        <p id="discount-output" aria-live="polite"></p>
+        <p id="shipping-output" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer footer-simple">
+    <p>&copy; 2026 HypeStep</p>
+  </footer>
+</body>
+</html>
