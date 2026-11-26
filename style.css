@@ -425,3 +425,18 @@ main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
 .price-calculator p:last-child {
     border-bottom: none;
 }
+
+#collection-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+#collection-list button {
+    width: auto;
+    padding: 8px 20px;
+    font-size: 0.85em;
+    margin: 0;
+    flex-shrink: 0;
+}

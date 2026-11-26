@@ -20,8 +20,6 @@
                 <li><a href="../../customer.html">Profile</a></li>
                 <li><a href="../../category/women.html">Women</a></li>
                 <li><a href="../../category/men.html">Men</a></li>
-                <!-- <li><a href="../../registration.html">Registration</a></li>
-                <li><a href="../../login.html" id="cartLink">Login</a></li> -->
                 <li><a href="../../logout.html">Logout</a></li>
                 <li><a href="../../about.html">About</a></li>
                 <li><a href="../shopppingcart.html">Cart</a></li>
@@ -43,6 +41,13 @@
                 </a>
                 <h3>RoseRush Women</h3>
                 <p>Price: €79.99</p>
+
+                <label for="RW1-quantity"> Quantity: </label>
+
+            <input type="number" id="RW1-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('RoseRush Women', 'RW1-quantity')">
+              Add to collection list
+            </button>
             </li>
 
             <li>
@@ -55,6 +60,13 @@
                 </a>
                 <h3>LilacSprint Women</h3>
                 <p>Price: €89.99</p>
+
+                <label for="RW2-quantity"> Quantity: </label>
+
+            <input type="number" id="RW2-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('LilacSprint Women', 'RW2-quantity')">
+              Add to collection list
+            </button>
             </li>
 
             <li>
@@ -68,6 +80,13 @@
                 <h3>AquaStride Women</h3>
                 <p>Price: €99.99</p>
 
+                <label for="RW3-quantity"> Quantity: </label>
+
+            <input type="number" id="RW3-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('AquaStride Women', 'RW3-quantity')">
+              Add to collection list
+            </button>
+
             </li>
 
             <li>
@@ -80,6 +99,13 @@
 
                 <h3>CoralDash Women</h3>
                 <p>Price: €119.99</p>
+
+                <label for="RW4-quantity"> Quantity: </label>
+
+            <input type="number" id="RW4-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('CoralDash Women', 'RW4-quantity')">
+              Add to collection list
+            </button>
             </li>
 
             <li>
@@ -92,8 +118,41 @@
                 <h3>NightPulse Women</h3>
                 <p>Price: €109.99</p>
 
+                <label for="RW5-quantity"> Quantity: </label>
+
+            <input type="number" id="RW5-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('NightPulse Women', 'RW5-quantity')">
+              Add to collection list
+            </button>
+
             </li>
         </ul>
+        <section class="collection-container">
+    <h2>Collection List</h2>
+    <ul id="collection-list"></ul>
+    </section>
+
+    <section class="price-calculator">
+
+    <h2>Price Calculator</h2>
+
+    <label for="price">Price without tax (€):</label>
+
+    <input type="number" id="price" min="0" step="0.01">
+
+    <button type="button" onclick="displayPrice()">
+        Calculate Price
+    </button>
+
+    <p>Price without tax:
+        <span id="price-without-tax"></span>
+    </p>
+
+    <p>Price with tax (19%):
+        <span id="price-with-tax"></span>
+    </p>
+
+    </section>
     </main>
 
     <footer class="site-footer">
@@ -130,6 +189,8 @@
       <p>&copy; 2026 HypeStep</p>
     </div>
   </footer>
+
+  <script src="../js/collection.js"></script>
   
 </body>
 </html>

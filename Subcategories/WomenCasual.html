@@ -37,9 +37,15 @@
                  alt=" casual sneakers"
                  width="250">
             </a>
-
             <h3>RetroPulse Women</h3>
             <p>Price: €79.99</p>
+
+            <label for="CW1-quantity"> Quantity: </label>
+
+            <input type="number" id="CW1-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('RetroPulse Women', 'CW1-quantity')">
+              Add to collection list
+            </button>
         </li>
 
         <li>
@@ -49,10 +55,15 @@
                      alt=" casual sneakers"
                      width="250">
             </a>
-
             <h3>UrbanSwift Women</h3>
             <p>Price: €89.99</p>
 
+            <label for="CW2-quantity"> Quantity: </label>
+
+            <input type="number" id="CW2-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('UrbanSwift Women', 'CW2-quantity')">
+              Add to collection list
+            </button>
         </li>
 
         <li>
@@ -62,9 +73,15 @@
                      alt=" casual sneakers"
                      width="250">
             </a>
-
             <h3>CityBreeze Women</h3>
             <p>Price: €74.99</p>
+
+            <label for="CW3-quantity"> Quantity: </label>
+
+            <input type="number" id="CW3-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('CityBreeze Women', 'CW3-quantity')">
+              Add to collection list
+            </button>
         </li>
 
         <li>
@@ -77,6 +94,13 @@
 
             <h3>StreetVibe Women</h3>
             <p>Price: €84.99</p>
+
+            <label for="CW4-quantity"> Quantity: </label>
+
+            <input type="number" id="CW4-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('StreetVibe Women', 'CW4-quantity')">
+              Add to collection list
+            </button>
         </li>
 
         <li>
@@ -89,8 +113,41 @@
 
             <h3>RetroWave Women</h3>
             <p>Price: €79.99</p>
+
+            <label for="CW5-quantity"> Quantity: </label>
+
+            <input type="number" id="CW5-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('RetroWave Women', 'CW5-quantity')">
+              Add to collection list
+            </button>
         </li>
     </ul>
+    <section class="collection-container">
+    <h2>Collection List</h2>
+    <ul id="collection-list"></ul>
+    </section>
+
+    <section class="price-calculator">
+
+    <h2>Price Calculator</h2>
+
+    <label for="price">Price without tax (€):</label>
+
+    <input type="number" id="price" min="0" step="0.01">
+
+    <button type="button" onclick="displayPrice()">
+        Calculate Price
+    </button>
+
+    <p>Price without tax:
+        <span id="price-without-tax"></span>
+    </p>
+
+    <p>Price with tax (19%):
+        <span id="price-with-tax"></span>
+    </p>
+
+    </section>
 </main>
 </body>
 
@@ -128,5 +185,7 @@
       <p>&copy; 2026 HypeStep</p>
     </div>
   </footer>
+
+  <script src="../js/collection.js"></script>
 
 </html>

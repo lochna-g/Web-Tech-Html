@@ -10,7 +10,18 @@ function addToCollection (productName, quantityId) {
     let item = document.createElement("li");
 
     item.textContent = productName + " - Quantity: " + quantity;
-    collectionList.appendChild(item);
+
+    let removeButton = document.createElement("button");
+
+    removeButton.textContent = "Remove";
+    removeButton.type = "button";
+
+    removeButton.onclick = function() {
+    item.remove();
+};
+
+item.appendChild(removeButton);
+collectionList.appendChild(item);
 
 }
 
