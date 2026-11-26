@@ -1,5 +1,9 @@
-/* Task 2: dark mode + vertical layout. Works by overriding the variables from style.css.
-   Remove the class "dark" / "vertical" from <html> and the original style is back. */
+/* HypeStep - Task 2 styles
+   Part A: dark mode (class "dark" on <html>)
+   Part B: vertical / smartphone layout (class "vertical" on <html>, and automatically on screens <= 700px)
+   Remove the classes and the original style is back. */
+
+/* ================= A: dark mode ================= */
 html.dark {
   --black: #f4f4f4;                 /* foreground becomes bright */
   --white: #121212;                 /* background becomes dark */
@@ -19,16 +23,135 @@ html.dark main a.subcategory-card:hover { background: #2a2a2a; }
 html.dark .category-page .category-intro { color: #bbb; }
 html.dark .logo img { background: #fff; border-radius: 12px; padding: 4px 8px; }  /* keeps the dark logo readable */
 
-/* theme toggle buttons injected by theme.js */
+/* theme buttons added by theme.js */
 .theme-controls { display: flex; gap: 0.5em; list-style: none; margin: 0; padding: 0; }
 .theme-controls button { padding: 0.35em 1em; font-size: 0.85em; }
 .theme-floating { position: fixed; right: 1em; bottom: 1em; z-index: 50; }
 
-/* vertical (smartphone) layout */
-html.vertical main, html.vertical main.category-page,
-html.vertical main.product-list-page, html.vertical main.product-detail-page { max-width: 480px; }
-html.vertical .site-nav { flex-direction: column; align-items: center; gap: 1em; }
-html.vertical .nav-links { flex-direction: column; align-items: center; }
-html.vertical .subcategory-grid, html.vertical .sneaker-grid,
-html.vertical .product-layout, html.vertical .footer-inner, html.vertical .card-grid { grid-template-columns: 1fr; }
-html.vertical .newsletter { flex-direction: column; }
+/* ================= B: vertical layout ================= */
+/* manual toggle on a computer: the whole site is shown as a phone-width column */
+html.vertical { background: var(--gray-bg); }
+html.vertical body { max-width: 480px; margin: 0 auto; background: var(--white); min-height: 100vh;
+                     border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+
+/* the rules below are used twice: once for the toggle (html.vertical) and once for real small screens */
+html.vertical body { overflow-x: hidden; }
+html.vertical h1 { font-size: 1.8em; }
+html.vertical h2 { font-size: 1.5em; }
+html.vertical h3 { font-size: 1.2em; }
+html.vertical .announcement { padding: 0.5em 0.75em; }
+
+/* header + navigation */
+html.vertical .site-nav { flex-direction: column; align-items: center; padding: 0.75em 1em; gap: 0.75em; }
+html.vertical .logo img { height: 48px; }
+html.vertical .nav-links { justify-content: center; gap: 0.4em 1.1em; }
+html.vertical .header-search { width: 100%; max-width: none; flex: 0 0 auto; }
+html.vertical .nav-icons { justify-content: center; }
+
+/* main content */
+html.vertical main { padding: 1.5em 1em 2.5em; }
+html.vertical main p:not(.form-intro):not(.form-switch) { text-align: left; text-align-last: left; }
+html.vertical .section { margin-bottom: 1.75em; }
+html.vertical .card { padding: 1.1em; }
+html.vertical th, html.vertical td { padding: 0.6em 0.7em; font-size: 0.9em; }
+html.vertical .form { padding: 1.25em; max-width: 100%; }
+html.vertical fieldset { padding: 1em 1em 0.25em; }
+html.vertical .link-list { flex-direction: column; align-items: stretch; }
+html.vertical .link-list .button { width: 100%; text-align: center; }
+
+/* category + product pages: one column, smaller images */
+html.vertical .subcategory-grid, html.vertical .sneaker-grid, html.vertical .product-layout { grid-template-columns: 1fr; gap: 20px; }
+html.vertical main a.subcategory-card { padding: 20px; }
+html.vertical .subcategory-card img { height: 240px; }
+html.vertical .sneaker-grid img { height: 240px; }
+html.vertical .sneaker-grid .product-image-link { height: 300px; }
+html.vertical .product-photo img { height: 240px; }
+html.vertical .product-info h1 { font-size: 1.7em; }
+
+/* homepage */
+html.vertical .hero-inner { grid-template-columns: 1fr; gap: 0; padding: 0 1em; }
+html.vertical .hero-copy { padding: 2.5rem 0 1.5rem; }
+html.vertical .hero-copy p { max-width: none; }
+html.vertical .hero a.button { width: 100%; margin-bottom: 2rem; }
+html.vertical .hero-stats li { padding: 0 0.9rem; }
+html.vertical .hero-stats strong { font-size: 1.6rem; }
+html.vertical .hero-stats span { font-size: 0.85rem; }
+html.vertical .hero-visual { min-height: 14rem; }
+html.vertical .sparkle-lg { width: 4rem; height: 4rem; }
+html.vertical .sparkle-sm { width: 2.5rem; height: 2.5rem; }
+html.vertical .brands-list { justify-content: center; padding: 1.75rem 1rem; gap: 1rem 1.5rem; }
+html.vertical .brands-list li { font-size: 1.3rem; }
+
+/* footer: newsletter banner becomes a normal block, links in 2 columns */
+html.vertical .site-footer:not(.footer-simple) { margin-top: 3em; padding: 1.5em 1em 1.25em; }
+html.vertical .newsletter { position: static; transform: none; width: 100%; margin: 0 0 2em; padding: 1.5em 1.25em; }
+html.vertical .newsletter h3 { font-size: 1.3em; flex-basis: auto; }
+html.vertical .newsletter form { flex-basis: auto; width: 100%; }
+html.vertical .footer-inner { grid-template-columns: 1fr 1fr; gap: 1.5em 1em; }
+html.vertical .footer-inner > div:first-child { grid-column: 1 / -1; }
+
+/* theme buttons */
+html.vertical .theme-floating { right: 0.5em; bottom: 0.5em; flex-direction: column; }
+html.vertical .theme-controls button { padding: 0.3em 0.8em; font-size: 0.75em; }
+
+/* real smartphones / narrow windows */
+@media (max-width: 700px) {
+  body { overflow-x: hidden; }
+  h1 { font-size: 1.8em; }
+  h2 { font-size: 1.5em; }
+  h3 { font-size: 1.2em; }
+  .announcement { padding: 0.5em 0.75em; }
+
+  /* header + navigation */
+  .site-nav { flex-direction: column; align-items: center; padding: 0.75em 1em; gap: 0.75em; }
+  .logo img { height: 48px; }
+  .nav-links { justify-content: center; gap: 0.4em 1.1em; }
+  .header-search { width: 100%; max-width: none; flex: 0 0 auto; }
+  .nav-icons { justify-content: center; }
+
+  /* main content */
+  main { padding: 1.5em 1em 2.5em; }
+  main p:not(.form-intro):not(.form-switch) { text-align: left; text-align-last: left; }
+  .section { margin-bottom: 1.75em; }
+  .card { padding: 1.1em; }
+  th, td { padding: 0.6em 0.7em; font-size: 0.9em; }
+  .form { padding: 1.25em; max-width: 100%; }
+  fieldset { padding: 1em 1em 0.25em; }
+  .link-list { flex-direction: column; align-items: stretch; }
+  .link-list .button { width: 100%; text-align: center; }
+
+  /* category + product pages: one column, smaller images */
+  .subcategory-grid, .sneaker-grid, .product-layout { grid-template-columns: 1fr; gap: 20px; }
+  main a.subcategory-card { padding: 20px; }
+  .subcategory-card img { height: 240px; }
+  .sneaker-grid img { height: 240px; }
+  .sneaker-grid .product-image-link { height: 300px; }
+  .product-photo img { height: 240px; }
+  .product-info h1 { font-size: 1.7em; }
+
+  /* homepage */
+  .hero-inner { grid-template-columns: 1fr; gap: 0; padding: 0 1em; }
+  .hero-copy { padding: 2.5rem 0 1.5rem; }
+  .hero-copy p { max-width: none; }
+  .hero a.button { width: 100%; margin-bottom: 2rem; }
+  .hero-stats li { padding: 0 0.9rem; }
+  .hero-stats strong { font-size: 1.6rem; }
+  .hero-stats span { font-size: 0.85rem; }
+  .hero-visual { min-height: 14rem; }
+  .sparkle-lg { width: 4rem; height: 4rem; }
+  .sparkle-sm { width: 2.5rem; height: 2.5rem; }
+  .brands-list { justify-content: center; padding: 1.75rem 1rem; gap: 1rem 1.5rem; }
+  .brands-list li { font-size: 1.3rem; }
+
+  /* footer: newsletter banner becomes a normal block, links in 2 columns */
+  .site-footer:not(.footer-simple) { margin-top: 3em; padding: 1.5em 1em 1.25em; }
+  .newsletter { position: static; transform: none; width: 100%; margin: 0 0 2em; padding: 1.5em 1.25em; }
+  .newsletter h3 { font-size: 1.3em; flex-basis: auto; }
+  .newsletter form { flex-basis: auto; width: 100%; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 1.5em 1em; }
+  .footer-inner > div:first-child { grid-column: 1 / -1; }
+
+  /* theme buttons */
+  .theme-floating { right: 0.5em; bottom: 0.5em; flex-direction: column; }
+  .theme-controls button { padding: 0.3em 0.8em; font-size: 0.75em; }
+}

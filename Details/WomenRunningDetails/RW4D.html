@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-         <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="../../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../css/dark.css">
+    <script src="../../js/theme.js"></script>
+    <script src="../../js/cart.js" defer></script>
     <title>CoralDash Women</title>
 </head>
 <body class="hs">
     <header class="site-header">
-        <nav class="site-nav">
+        <nav class="site-nav" aria-label="Main navigation">
             <a href="../../index.html" class="logo">
-                <img src="../../Images/HypeStep sneaker logo with motion emblem.png" alt="" width="200" height="100">
+                <img src="../../Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home" width="200" height="100">
             </a>
 
             <ul class="nav-links">
@@ -22,110 +25,107 @@
                 <li><a href="../../category/men.html">Men</a></li>
                 <li><a href="../../logout.html">Logout</a></li>
                 <li><a href="../../about.html">About</a></li>
+                <li><a href="../../shopppingcart.html">Cart</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="product-details-page">
-      <div class="product-layout">
-        <div class="product-photo">
-          <img src="../../Images/RW4.png"
-             alt="Coral and cream CoralDash Women running sneakers"
-             width="350">
+    <main class="product-detail-page">
+        <div class="product-layout">
+            <div class="product-photo">
+                <img src="../../Images/RW4.png"
+                     alt="Coral and cream CoralDash Women running sneakers"
+                     width="350">
+            </div>
+
+            <section class="product-info">
+                <h1>CoralDash Women</h1>
+
+                <p class="product-description">
+                    Bring energy to your daily runs with CoralDash Women.
+                    Its breathable coral mesh upper combines with cream
+                    accents for a bright sporty look.
+                    The cushioned sole and padded collar provide
+                    a comfortable feel, while the laces allow you
+                    to adjust the fit.
+                </p>
+
+                <p class="product-price"><strong>Price: €119.99</strong></p>
+
+                <h3>Product details</h3>
+                <ul class="product-specifications">
+                    <li>Product ID: sneaker019</li>
+                    <li>Category: Women</li>
+                    <li>Subcategory: Running</li>
+                    <li>Colour: Coral and cream</li>
+                    <li>Upper material: Mesh</li>
+                    <li>Outsole material: Rubber</li>
+                    <li>Fastening: Laces</li>
+                </ul>
+
+                <form class="purchase-form">
+                    <label for="shoe-size">Choose your size</label>
+                    <select id="shoe-size" name="size" required>
+                        <option value="" disabled selected>Select a size</option>
+                        <option value="36">EU 36</option>
+                        <option value="37">EU 37</option>
+                        <option value="38">EU 38</option>
+                        <option value="39">EU 39</option>
+                        <option value="40">EU 40</option>
+                        <option value="41">EU 41</option>
+                        <option value="42">EU 42</option>
+                    </select>
+
+                    <label for="quantity">Quantity</label>
+                    <input type="number"
+                           id="quantity"
+                           name="quantity"
+                           min="1"
+                           value="1"
+                           required>
+                </form>
+
+                <button type="button" class="add-to-cart">
+                    Add to shopping cart
+                </button>
+                <hr>
+                <p><a href="../../Subcategories/WomenRunning.html">Back to running sneakers</a></p>
+            </section>
         </div>
-
-        <section class="product-info">
-          <h1>CoralDash Women</h1>
-
-          <p class="product-description">
-            Bring energy to your daily runs with CoralDash Women.
-            Its breathable coral mesh upper combines with cream
-            accents for a bright sporty look.
-            The cushioned sole and padded collar provide
-            a comfortable feel, while the laces allow you
-            to adjust the fit.
-          </p>
-
-          <p class="product-price"><strong>Price: €119.99</strong></p>
-
-          <h3>Product details</h3>
-          <ul>
-              <li>Product ID: sneaker019</li>
-              <li>Category: Women</li>
-              <li>Subcategory: Running</li>
-              <li>Colour: Coral and cream</li>
-              <li>Upper material: Mesh</li>
-              <li>Outsole material: Rubber</li>
-              <li>Fastening: Laces</li>
-          </ul>
-
-        <form class="purchase-form">
-        <label for="shoe-size">Choose your size</label>
-
-        <select id="shoe-size" name="size" required>
-            <option value="" disabled selected>Select a size</option>
-            <option value="36">EU 36</option>
-            <option value="37">EU 37</option>
-            <option value="38">EU 38</option>
-            <option value="39">EU 39</option>
-            <option value="40">EU 40</option>
-            <option value="41">EU 41</option>
-            <option value="42">EU 42</option>
-        </select>
-
-        <label for="quantity">Quantity</label>
-          <input type="number"
-          id="quantity"
-          name="quantity"
-          min="1"
-          value="1"
-          required>
-        </form>
-
-        <button type="submit" class="add-to-cart">
-            Add to shopping cart
-        </button>
-        <hr>
-
-        <p><a href="../../Subcategories/WomenRunning.html">Back to running sneakers</a></p>
-        </section>
-      </div>
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-brand">HypeStep</p>
+                <p>Sneakers that fit your style and make every step count.</p>
+            </div>
+            <div>
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="../../category/women.html">Women</a></li>
+                    <li><a href="../../category/men.html">Men</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="../../customer.html">Profile</a></li>
+                    <li><a href="../../login.html">Login</a></li>
+                    <li><a href="../../registration.html">Registration</a></li>
+                    <li><a href="../../logout.html">Logout</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="../../about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HypeStep</p>
+        </div>
+    </footer>
 </body>
-
-<footer class="site-footer">
-
-    <div class="footer-inner">
-      <div>
-        <p class="footer-brand">HypeStep</p>
-        <p>Sneakers that fit your style and make every step count.</p>
-      </div>
-      <div>
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="/categeory/women.html">Women</a></li>
-          <li><a href="/categeory/men.html">Men</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Account</h4>
-        <ul>
-          <li><a href="/customer.html">Profile</a></li>
-          <li><a href="/login.html">Login</a></li>
-          <li><a href="/registration.html">Registration</a></li>
-          <li><a href="/logout.html">Logout</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about.html">About</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 HypeStep</p>
-    </div>
-  </footer>
-  
 </html>
