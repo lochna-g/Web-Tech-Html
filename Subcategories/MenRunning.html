@@ -40,6 +40,13 @@
             <h3>CloudRush Men</h3>
             <p>Price: €79.99</p>
 
+            <label for="RM1-quantity"> Quantity: </label>
+
+            <input type="number" id="RM1-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('CloudRush Men', 'RM1-quantity')">
+              Add to collection list
+            </button>
+
         </li>
 
         <li>
@@ -51,6 +58,13 @@
             </a>
             <h3>SpeedFlex Men</h3>
             <p>Price: €89.99</p>
+
+            <label for="RM2-quantity"> Quantity: </label>
+
+            <input type="number" id="RM2-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('SpeedFlex Men', 'RM2-quantity')">
+              Add to collection list
+            </button>
         </li>
 
         <li>
@@ -62,6 +76,13 @@
             </a>
             <h3>AirStride Men</h3>
             <p>Price: €99.99</p>
+
+            <label for="RM3-quantity"> Quantity: </label>
+
+            <input type="number" id="RM3-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('AirStride Men', 'RM3-quantity')">
+              Add to collection list
+            </button>
         </li>
 
         <li>
@@ -74,6 +95,13 @@
             
             <h3>ForestGlide Men</h3>
             <p>Price: €119.99</p>
+
+            <label for="RM4-quantity"> Quantity: </label>
+
+            <input type="number" id="RM4-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('ForestGlide Men', 'RM4-quantity')">
+              Add to collection list
+            </button>
         </li>
 
         <li>
@@ -86,8 +114,41 @@
 
             <h3>UrbanSprint Men</h3>
             <p>Price: €109.99</p>
+
+            <label for="RM5-quantity"> Quantity: </label>
+
+            <input type="number" id="RM5-quantity" min="1" value="1">
+            <button type = "button" onclick="addToCollection('UrbanSprint Men', 'RM5-quantity')">
+              Add to collection list
+            </button>
         </li>
     </ul>
+    <section class="collection-container">
+    <h2>Collection List</h2>
+    <ul id="collection-list"></ul>
+    </section>
+
+    <section class="price-calculator">
+
+    <h2>Price Calculator</h2>
+
+    <label for="price">Price without tax (€):</label>
+
+    <input type="number" id="price" min="0" step="0.01">
+
+    <button type="button" onclick="displayPrice()">
+        Calculate Price
+    </button>
+
+    <p>Price without tax:
+        <span id="price-without-tax"></span>
+    </p>
+
+    <p>Price with tax (19%):
+        <span id="price-with-tax"></span>
+    </p>
+
+    </section>
 </main>
 
 <footer class="site-footer">
@@ -124,6 +185,8 @@
       <p>&copy; 2026 HypeStep</p>
     </div>
   </footer>
+
+  <script src="../js/collection.js"></script>
 
 </body>
 </html>

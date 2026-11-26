@@ -357,3 +357,71 @@ main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
 .auth .form h1 { margin-bottom: 0.3em; font-size: 1.8em; text-align: center; }
 .form-intro { margin-bottom: 1.5em; color: var(--muted); }
 .form-switch { margin: 1.25em 0 0; }
+
+.collection-container {
+    margin-top: 40px;
+    padding: 24px;
+    background: var(--gray-bg);
+    border-radius: var(--radius);
+}
+
+.collection-container h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+#collection-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#collection-list li {
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+}
+
+#collection-list li:last-child {
+    margin-bottom: 0;
+}
+
+.price-calculator {
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--gray-bg);
+    border-radius: var(--radius);
+}
+
+.price-calculator h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.price-calculator input {
+    max-width: 300px;
+    margin-bottom: 16px;
+    background: var(--white);
+}
+
+.price-calculator button {
+    margin-bottom: 24px;
+}
+
+.price-calculator p {
+    text-align: left;
+    text-align-last: left;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+}
+
+.price-calculator span {
+    font-weight: 700;
+}
+
+.price-calculator p:last-child {
+    border-bottom: none;
+}
