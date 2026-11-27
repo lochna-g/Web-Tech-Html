@@ -440,3 +440,14 @@ main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
     margin: 0;
     flex-shrink: 0;
 }
+
+.error-message {
+    color: #dc2626;
+    font-size: 0.85em;
+    display: block;
+    margin-top: 5px;
+}
+
+.error-message:empty {
+    display: none;
+}
