@@ -65,3 +65,27 @@ function validateForm() {
 
     return usernameValid && passwordValid;
 }
+
+function validateLoginPassword() {
+    let password = document.getElementById("password");
+    let error = document.getElementById("password-error");
+
+    let validLength = password.value.length >= 10;
+
+    if (validLength) {
+        password.style.border = "2px solid green";
+        error.textContent = "";
+        return true;
+    } else {
+        password.style.border = "2px solid red";
+        error.textContent = "Password must contain at least 10 characters.";
+        return false;
+    }
+}
+
+function validateLogin() {
+    let usernameValid = validateUsername();
+    let passwordValid = validateLoginPassword();
+
+    return usernameValid && passwordValid;
+}

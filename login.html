@@ -35,18 +35,23 @@
 
   <!-- ===== The form in the middle ===== -->
   <main>
-    <form class="form" action="" method="post">
+    <form class="form" action="" method="post" onsubmit="return validateForm()">
       <h1>Log in</h1>
       <p class="form-intro">Welcome back! Please enter your details.</p>
 
       <div class="form-row">
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="htmldeveloper" required>
+        <input type="text" id="username" name="username" placeholder="htmldeveloper" oninput="validateUsername()" required>
+
+        <small id="username-error" class="error-message"></small>
+        <small class="form-hint">At least 5 characters, including uppercase and lowercase letters</small>
       </div>
 
       <div class="form-row">
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <input type="password" id="password" name="password" placeholder="Enter your password" oninput="validatePassword()" required>
+        <small id="password-error" class="error-message"></small>
+        <small class="form-hint">At least 10 characters.</small>
       </div>
 
       <div class="form-actions">
@@ -62,6 +67,8 @@
   <footer class="site-footer footer-simple">
     <p>HypeStep © 2026. All rights reserved.</p>
   </footer>
+
+  <script src="js/validation.js"></script>
 
 </body>
 </html>

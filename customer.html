@@ -39,17 +39,18 @@
     <section class="section">
       <h3>Personal information</h3>
       <!-- Sample data; real user data comes from the database in later exercise sheets -->
-      <form action="" method="post" class="form">
+      <form action="" method="post" class="form" onsubmit="return validateLogin()">
         <fieldset>
           <legend>Account data</legend>
           <div class="form-row">
             <label for="username">Username:</label>
             <input type="text" id="username" name="username" value="sneaker_fan" autocomplete="username" required>
+            <span class="form-hint">At least 5 characters, including uppercase and lowercase letters</span>
           </div>
           <div class="form-row">
             <label for="password">Password:</label>
-            <input type="password" id="password" name="password" value="sample1234" autocomplete="current-password" minlength="8" required>
-            <span class="form-hint">At least 8 characters.</span>
+            <input type="password" id="password" name="password" value="sample1234" autocomplete="current-password" minlength="10" required>
+            <span class="form-hint">At least 10 characters.</span>
           </div>
         </fieldset>
         <div class="form-actions"><button type="submit">Save changes</button></div>
@@ -124,5 +125,10 @@
       <p>&copy; 2026 HypeStep</p>
     </div>
   </footer>
+
+  <script src="js/validation.js"></script>
+  <script>
+    validateLogin();
+</script>
 </body>
 </html>
