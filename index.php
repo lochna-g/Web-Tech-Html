@@ -7,7 +7,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Roboto (body) + Archivo Black (headings, used by style.css) -->
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
@@ -17,7 +16,19 @@
 </head>
 
 <body class="hs home">
+  <?php
+    $heroTitle = "Find sneakers that match your style";
 
+    $heroDescription = "Browse through our diverse range of carefully selected sneakers, designed to bring out your individuality and cater to your sense of style.";
+
+    $shopButton = "Shop Now";
+
+    $newsletterTitle = "Stay up to date about our latest offers";
+
+    $footerDescription = "Sneakers that match your style, from everyday classics to the latest drops.";
+
+    $copyright = "HypeStep © 2026. All rights reserved.";
+  ?>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="sparkle" viewBox="0 0 100 100">
@@ -25,28 +36,20 @@
     </symbol>
   </svg>
 
-
-  <!-- <div class="announcement" id="announcement">
-    <p>Sign up and get 20% off your first order. <a href="/registration.html">Sign Up Now</a></p>
-    <button type="button" class="announcement-close" id="closeAnnouncement" aria-label="Close announcement">
-     
-    </button>
-  </div> -->
-
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="/index.html" class="logo">
+      <a href="index.php" class="logo">
         <img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home">
       </a>
 
       <ul class="nav-links">
-        <li><a href="/category/women.html">Women</a></li>
-        <li><a href="/category/men.html">Men</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/registration.html">Registration</a></li>
-        <li><a href="/login.html">Login</a></li>
-        <li><a href="/logout.html">Logout</a></li>
-        <li><a href="shopppingcart.html">Cart</a></li>
+        <li><a href="category/women.php">Women</a></li>
+        <li><a href="category/men.php">Men</a></li>
+        <li><a href="about.php">About</a></li>
+        <li><a href="registration.php">Registration</a></li>
+        <li><a href="login.php">Login</a></li>
+        <li><a href="logout.php">Logout</a></li>
+        <li><a href="shoppingcart.php">Cart</a></li>
       </ul>
 
       <form class="header-search" role="search" action="#">
@@ -56,12 +59,12 @@
 
       <ul class="nav-icons">
         <li>
-          <a href="shopppingcart.html" aria-label="Cart">
+          <a href="shoppingcart.php" aria-label="Cart">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
           </a>
         </li>
         <li>
-          <a href="/customer.html" aria-label="Profile">
+          <a href="customer.php" aria-label="Profile">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </a>
         </li>
@@ -76,9 +79,13 @@
       <div class="hero-inner">
 
         <div class="hero-copy">
-          <h1 id="hero-title">Find sneakers that match your style</h1>
-          <p>Browse through our diverse range of carefully selected sneakers, designed to bring out your individuality and cater to your sense of style.</p>
-          <a href="/category/men.html" class="button">Shop Now</a>
+          <h1 id="hero-title"><?php echo $heroTitle; ?></h1>
+
+          <p><?php echo $heroDescription; ?></p>
+
+          <a href="category/men.php" class="button">
+          <?php echo $shopButton; ?>
+          </a>
 
           <ul class="hero-stats">
             <li><strong>200+</strong><span>International Brands</span></li>
@@ -107,28 +114,12 @@
       </ul>
     </section>
 
-
-    <!-- <section class="browse" aria-labelledby="browse-title">
-      <div class="browse-panel">
-        <h2 id="browse-title">Browse by category</h2>
-        <div class="browse-grid">
-          <a href="/category/women.html" class="category-tile">
-            <h3>Women</h3>
-            <img src="./Images/category-women.png" alt="">
-          </a>
-          <a href="/category/men.html" class="category-tile">
-            <h3>Men</h3>
-            <img src="./Images/category-men.png" alt="">
-          </a>
-        </div>
-      </div>
-    </section> -->
-
   </main>
 
   <footer class="site-footer">
     <section class="newsletter" aria-labelledby="newsletter-title">
-      <h3 id="newsletter-title">Stay up to date about our latest offers</h3>
+      <h3 id="newsletter-title">
+        <?php echo $newsletterTitle; ?></h3>
       <form action="#" method="post">
         <label class="visually-hidden" for="newsletter-email">Email address</label>
         <input type="email" id="newsletter-email" name="email" placeholder="Enter your email address" required>
@@ -139,34 +130,34 @@
     <div class="footer-inner">
       <div>
         <div class="footer-brand">HYPESTEP</div>
-        <p>Sneakers that match your style, from everyday classics to the latest drops.</p>
+        <p><?php echo $footerDescription; ?></p>
       </div>
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="/category/women.html">Women</a></li>
-          <li><a href="/category/men.html">Men</a></li>
+          <li><a href="/category/women.php">Women</a></li>
+          <li><a href="/category/men.php">Men</a></li>
         </ul>
       </div>
       <div>
         <h4>Account</h4>
         <ul>
-          <li><a href="/customer.html">Profile</a></li>
-          <li><a href="/registration.html">Registration</a></li>
-          <li><a href="/login.html">Login</a></li>
-          <li><a href="/logout.html">Logout</a></li>
+          <li><a href="/customer.php">Profile</a></li>
+          <li><a href="/registration.php">Registration</a></li>
+          <li><a href="/login.php">Login</a></li>
+          <li><a href="/logout.php">Logout</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/about.html">About</a></li>
+          <li><a href="/about.php">About</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>HypeStep © 2026. All rights reserved.</p>
+      <p><?php echo $copyright; ?></p>
     </div>
   </footer>
 

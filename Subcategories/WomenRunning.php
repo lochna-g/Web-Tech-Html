@@ -6,23 +6,23 @@
      <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="../../style.css">
+ <link rel="stylesheet" href="../style.css">
     <title>Women's Running Sneakers</title>
 </head>
 <body class="hs">
     <header class="site-header">
         <nav class="site-nav"">
-            <a href="../../index.html" class="logo">
+            <a href="../index.php" class="logo">
                 <img src="../Images/HypeStep sneaker logo with motion emblem.png" alt="" width="200" height="100">
             </a>
 
             <ul class="nav-links">
-                <li><a href="../../customer.html">Profile</a></li>
-                <li><a href="../../category/women.html">Women</a></li>
-                <li><a href="../../category/men.html">Men</a></li>
-                <li><a href="../../logout.html">Logout</a></li>
-                <li><a href="../../about.html">About</a></li>
-                <li><a href="../shopppingcart.html">Cart</a></li>
+                <li><a href="../customer.php">Profile</a></li>
+                <li><a href="../category/women.php">Women</a></li>
+                <li><a href="../category/men.php">Men</a></li>
+                <li><a href="../logout.php">Logout</a></li>
+                <li><a href="../about.php">About</a></li>
+                <li><a href="../shoppingcart.php">Cart</a></li>
             </ul>
         </nav>
     </header>
@@ -165,23 +165,23 @@
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="/category/women.html">Women</a></li>
-          <li><a href="/category/men.html">Men</a></li>
+          <li><a href="../category/women.php">Women</a></li>
+          <li><a href="../category/men.php">Men</a></li>
         </ul>
       </div>
       <div>
         <h4>Account</h4>
         <ul>
-          <li><a href="/customer.html">Profile</a></li>
-          <li><a href="/login.html">Login</a></li>
-          <li><a href="/registration.html">Registration</a></li>
-          <li><a href="/logout.html">Logout</a></li>
+          <li><a href="../customer.php">Profile</a></li>
+          <li><a href="../login.php">Login</a></li>
+          <li><a href="../registration.php">Registration</a></li>
+          <li><a href="../logout.php">Logout</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/about.html">About</a></li>
+          <li><a href="/about.php">About</a></li>
         </ul>
       </div>
     </div>

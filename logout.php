@@ -13,11 +13,11 @@
 </head>
 <body class="hs">
   <div class="announcement">
-    <p>Sign up and get 20% off your first order. <a href="/registration.html">Sign Up Now</a></p>
+    <p>Sign up and get 20% off your first order. <a href="/registration.php">Sign Up Now</a></p>
   </div>
   <header class="site-header">
     <nav class="site-nav centered" aria-label="Main navigation">
-      <a href="/index.html" class="logo"><img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
+      <a href="/index.php" class="logo"><img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
     </nav>
   </header>
 
@@ -29,8 +29,8 @@
     </div>
     <p>Thank you for visiting HypeStep. You were logged out successfully.</p>
     <ul class="link-list">
-      <li><a href="login.html" class="button">Log in again</a></li>
-      <li><a href="index.html" class="button button-outline">Go to the main page</a></li>
+      <li><a href="login.php" class="button">Log in again</a></li>
+      <li><a href="index.php" class="button button-outline">Go to the main page</a></li>
     </ul>
   </main>
 
@@ -52,23 +52,23 @@
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="../category/women.html">Women</a></li>
-          <li><a href="../category/men.html">Men</a></li>
+          <li><a href="../category/women.php">Women</a></li>
+          <li><a href="../category/men.php">Men</a></li>
         </ul>
       </div>
       <div>
         <h4>Account</h4>
         <ul>
-          <li><a href="/customer.html">Profile</a></li>
-          <li><a href="/login.html">Login</a></li>
-          <li><a href="/registration.html">Registration</a></li>
-          <li><a href="/logout.html">Logout</a></li>
+          <li><a href="/customer.php">Profile</a></li>
+          <li><a href="/login.php">Login</a></li>
+          <li><a href="/registration.php">Registration</a></li>
+          <li><a href="/logout.php">Logout</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/about.html">About</a></li>
+          <li><a href="/about.php">About</a></li>
         </ul>
       </div>
     </div>

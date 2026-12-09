@@ -13,21 +13,21 @@
 </head>
 <body class="hs">
     <div class="announcement">
-    <p>Sign up and get 20% off your first order. <a href="../registration.html">Sign Up Now</a></p>
+    <p>Sign up and get 20% off your first order. <a href="../registration.php">Sign Up Now</a></p>
     </div>
     <header class="site-header">
         <nav class="site-nav" aria-label="Main navigation">
-            <a href="../index.html" class="logo">
+            <a href="../index.php" class="logo">
                 <img src="../Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home" width="200" height="100">
             </a>
 
             <ul class="nav-links">
-              <li><a href="../customer.html">Profile</a></li>
-              <li><a href="../category/women.html">Women</a></li>
-              <li><a href="../category/men.html" aria-current="page">Men</a></li>
-              <li><a href="../shopppingcart.html">Cart</a></li>
-              <li><a href="../logout.html">Logout</a></li>
-              <li><a href="../about.html">About</a></li>
+              <li><a href="../customer.php">Profile</a></li>
+              <li><a href="../category/women.php">Women</a></li>
+              <li><a href="../category/men.php" aria-current="page">Men</a></li>
+              <li><a href="../shopppingcart.php">Cart</a></li>
+              <li><a href="../logout.php">Logout</a></li>
+              <li><a href="../about.php">About</a></li>
             </ul>
         </nav>
     </header>
@@ -37,14 +37,14 @@
     <p class="category-intro">Find your next pair. Choose your style.</p>
 
     <div class="subcategory-grid">
-        <a class="subcategory-card" href="../Subcategories/MenRunning.html">
+        <a class="subcategory-card" href="../Subcategories/MenRunning.php">
             <img src="../Images/RunningMen.jpg" alt="Running Sneakers" width="250">
             <h2>Running</h2>
             <p>Comfort for every kilometre.</p>
             <span class="subcategory-action">View Sneakers</span>
         </a>
 
-        <a class="subcategory-card" href="../Subcategories/MenCasual.html">
+        <a class="subcategory-card" href="../Subcategories/MenCasual.php">
             <img src="../Images/Casual Men.jpg" alt="Casual Sneakers" width="250">
             <h2>Casual</h2>
             <p>Everyday style for every occasion.</p>
@@ -62,23 +62,23 @@
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="../category/women.html">Women</a></li>
-          <li><a href="../category/men.html">Men</a></li>
+          <li><a href="../category/women.php">Women</a></li>
+          <li><a href="../category/men.php">Men</a></li>
         </ul>
       </div>
       <div>
         <h4>Account</h4>
         <ul>
-          <li><a href="../customer.html">Profile</a></li>
-          <li><a href="../login.html">Login</a></li>
-          <li><a href="../registration.html">Registration</a></li>
-          <li><a href="../logout.html">Logout</a></li>
+          <li><a href="../customer.php">Profile</a></li>
+          <li><a href="../login.php">Login</a></li>
+          <li><a href="../registration.php">Registration</a></li>
+          <li><a href="../logout.php">Logout</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="../about.html">About</a></li>
+          <li><a href="../about.php">About</a></li>
         </ul>
       </div>
     </div>

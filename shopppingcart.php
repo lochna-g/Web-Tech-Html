@@ -15,18 +15,18 @@
 </head>
 <body class="hs">
   <div class="announcement">
-    <p>Sign up and get 20% off your first order. <a href="registration.html">Sign Up Now</a></p>
+    <p>Sign up and get 20% off your first order. <a href="registration.php">Sign Up Now</a></p>
   </div>
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html" class="logo"><img src="Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
+      <a href="index.php" class="logo"><img src="Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
       <ul class="nav-links">
-        <li><a href="customer.html">Profile</a></li>
-        <li><a href="category/women.html">Women</a></li>
-        <li><a href="category/men.html">Men</a></li>
-        <li><a href="shopppingcart.html" aria-current="page">Cart</a></li>
-        <li><a href="logout.html">Logout</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="customer.php">Profile</a></li>
+        <li><a href="category/women.php">Women</a></li>
+        <li><a href="category/men.php">Men</a></li>
+        <li><a href="shopppingcart.php" aria-current="page">Cart</a></li>
+        <li><a href="logout.php">Logout</a></li>
+        <li><a href="about.php">About</a></li>
       </ul>
     </nav>
   </header>
@@ -36,7 +36,7 @@
 
     <section class="section">
       <h3>Items</h3>
-      <p id="cart-empty">Your cart is empty. Pick some sneakers from the <a href="category/men.html">men</a> or <a href="category/women.html">women</a> pages.</p>
+      <p id="cart-empty">Your cart is empty. Pick some sneakers from the <a href="category/men.php">men</a> or <a href="category/women.php">women</a> pages.</p>
       <div class="table-wrap">
         <table id="cart-table" hidden>
           <caption class="visually-hidden">Items in your cart</caption>
