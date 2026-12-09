@@ -52,10 +52,14 @@ if ($mode === 'single') {
     $title = 'Product not found';
 }
 
-/* Link back to the listing page of the product's category (adjust if your listing pages are named differently) */
+/* Link back to the category page of the product (URL scheme agreed with Person 1):
+   category.php?category=men&subcategory=running */
 function listingLink(array $p): string
 {
-    return 'Subcategories/' . ucfirst($p['category']) . ucfirst($p['subcategory']) . '.php';
+    return 'category.php?' . http_build_query([
+        'category'    => $p['category'],
+        'subcategory' => $p['subcategory'],
+    ]);
 }
 ?>
 <!DOCTYPE html>
@@ -81,8 +85,8 @@ function listingLink(array $p): string
             </a>
             <ul class="nav-links">
                 <li><a href="customer.php">Profile</a></li>
-                <li><a href="category/women.php">Women</a></li>
-                <li><a href="category/men.php">Men</a></li>
+                <li><a href="category.php?category=women">Women</a></li>
+                <li><a href="category.php?category=men">Men</a></li>
                 <li><a href="logout.php">Logout</a></li>
                 <li><a href="about.php">About</a></li>
                 <li><a href="shopppingcart.php">Cart</a></li>
@@ -164,7 +168,7 @@ function listingLink(array $p): string
             <h1>Oops!</h1>
             <p><?= e($pageError) ?></p>
             <p>Example: <a href="product.php?pid=1">product.php?pid=1</a> or <a href="product.php?pid1=1&amp;pid2=6">product.php?pid1=1&amp;pid2=6</a></p>
-            <p><a class="button" href="category/men.php">Browse the shop</a></p>
+            <p><a class="button" href="category.php?category=men">Browse the shop</a></p>
         </section>
 <?php endif; ?>
     </main>
@@ -178,8 +182,8 @@ function listingLink(array $p): string
             <div>
                 <h4>Shop</h4>
                 <ul>
-                    <li><a href="category/women.php">Women</a></li>
-                    <li><a href="category/men.php">Men</a></li>
+                    <li><a href="category.php?category=women">Women</a></li>
+                    <li><a href="category.php?category=men">Men</a></li>
                 </ul>
             </div>
             <div>
