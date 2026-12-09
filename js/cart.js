@@ -66,7 +66,7 @@ function clearCart() {
 /* shows "Cart (3)" in the navigation */
 function updateCartCount() {
   var count = getCart().reduce(function (sum, c) { return sum + c.qty; }, 0);
-  document.querySelectorAll('.nav-links a[href$="shopppingcart.html"]').forEach(function (a) {
+  document.querySelectorAll('.nav-links a[href*="shopppingcart"]').forEach(function (a) {
     a.textContent = count > 0 ? "Cart (" + count + ")" : "Cart";
   });
 }
@@ -91,7 +91,7 @@ function handleAddClick(event) {
   }
   msg.textContent = item.qty + " x " + item.name + " (EU " + item.size + ") added to your cart. ";
   var link = document.createElement("a");
-  link.href = document.querySelector('.nav-links a[href$="shopppingcart.html"]').getAttribute("href");
+  link.href = document.querySelector('.nav-links a[href*="shopppingcart"]').getAttribute("href");
   link.textContent = "View cart";
   msg.appendChild(link);
 }
