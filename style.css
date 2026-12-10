@@ -451,3 +451,53 @@ main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
 .error-message:empty {
     display: none;
 }
+
+.subcategory-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.subcategory-nav a {
+    padding: 10px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    font-weight: bold;
+}
+
+.subcategory-nav a:hover {
+    background-color: var(--line);
+}
+
+#shop-options[hidden] {
+    display: none;
+}
+
+#shop-options:not([hidden]) {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#shop-options .button {
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+    border-radius: 999px;
+    padding: 8px 25px;
+    font-size: 14px;
+    font-weight: 500;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+}
+
+#shop-options .button:hover {
+    background-color: #eeeeee;
+    color: black;
+}

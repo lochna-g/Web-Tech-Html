@@ -83,9 +83,14 @@
 
           <p><?php echo $heroDescription; ?></p>
 
-          <a href="category/men.php" class="button">
+          <button type="button" class="button" onclick="toggleShopOptions()" aria-expanded="false" aria-controls="shop-options" id="shop-button">
           <?php echo $shopButton; ?>
-          </a>
+          </button>
+
+          <div id="shop-options" hidden>
+              <a href="category/men.php" class="button">Men</a>
+              <a href="category/women.php" class="button">Women</a>
+          </div>
 
           <ul class="hero-stats">
             <li><strong>200+</strong><span>International Brands</span></li>
@@ -135,23 +140,23 @@
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="/category/women.php">Women</a></li>
-          <li><a href="/category/men.php">Men</a></li>
+          <li><a href="category/women.php">Women</a></li>
+          <li><a href="category/men.php">Men</a></li>
         </ul>
       </div>
       <div>
         <h4>Account</h4>
         <ul>
-          <li><a href="/customer.php">Profile</a></li>
-          <li><a href="/registration.php">Registration</a></li>
-          <li><a href="/login.php">Login</a></li>
-          <li><a href="/logout.php">Logout</a></li>
+          <li><a href="customer.php">Profile</a></li>
+          <li><a href="registration.php">Registration</a></li>
+          <li><a href="login.php">Login</a></li>
+          <li><a href="logout.php">Logout</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/about.php">About</a></li>
+          <li><a href="about.php">About</a></li>
         </ul>
       </div>
     </div>
@@ -160,7 +165,7 @@
       <p><?php echo $copyright; ?></p>
     </div>
   </footer>
-
+<script src="js/shop.js"></script>
 
 </body>
 </html>

@@ -89,7 +89,7 @@ function listingLink(array $p): string
                 <li><a href="category.php?category=men">Men</a></li>
                 <li><a href="logout.php">Logout</a></li>
                 <li><a href="about.php">About</a></li>
-                <li><a href="shopppingcart.php">Cart</a></li>
+                <li><a href="shoppingcart.php">Cart</a></li>
             </ul>
         </nav>
     </header>

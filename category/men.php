@@ -25,7 +25,7 @@
               <li><a href="../customer.php">Profile</a></li>
               <li><a href="../category/women.php">Women</a></li>
               <li><a href="../category/men.php" aria-current="page">Men</a></li>
-              <li><a href="../shopppingcart.php">Cart</a></li>
+              <li><a href="../shoppingcart.php">Cart</a></li>
               <li><a href="../logout.php">Logout</a></li>
               <li><a href="../about.php">About</a></li>
             </ul>
@@ -37,14 +37,14 @@
     <p class="category-intro">Find your next pair. Choose your style.</p>
 
     <div class="subcategory-grid">
-        <a class="subcategory-card" href="../Subcategories/MenRunning.php">
+        <a class="subcategory-card" href="../category.php?category=men&amp;subcategory=running">
             <img src="../Images/RunningMen.jpg" alt="Running Sneakers" width="250">
             <h2>Running</h2>
             <p>Comfort for every kilometre.</p>
             <span class="subcategory-action">View Sneakers</span>
         </a>
 
-        <a class="subcategory-card" href="../Subcategories/MenCasual.php">
+        <a class="subcategory-card" href="../category.php?category=men&amp;subcategory=casual">
             <img src="../Images/Casual Men.jpg" alt="Casual Sneakers" width="250">
             <h2>Casual</h2>
             <p>Everyday style for every occasion.</p>

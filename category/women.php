@@ -14,8 +14,8 @@
 <body class="hs">
     <header class="site-header">
         <nav class="site-nav">
-            <a href="#" class="logo">
-                <img src="../Images/HypeStep sneaker logo with motion emblem.png" alt="" width="200" height="100">
+            <a href="../index.php" class="logo">
+                <img src="../Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home" width="200" height="100">
               </a>
 
             <ul class="nav-links">
@@ -24,7 +24,7 @@
               <li><a href="../category/men.php">Men</a></li>
               <li><a href="../logout.php">Logout</a></li>
               <li><a href="../about.php">About</a></li>
-              <li><a href="../shopppingcart.php">Cart</a></li>
+              <li><a href="../shoppingcart.php">Cart</a></li>
             </ul>
         </nav>
     </header>
@@ -33,14 +33,14 @@
     <p class="category-intro">Find your next pair. Choose your style.</p>
 
     <div class="subcategory-grid">
-        <a class="subcategory-card" href ="../Subcategories/WomenRunning.php">
+        <a class="subcategory-card" href ="../category.php?category=women&amp;subcategory=running">
             <img src="../Images/RunningWomen.jpg" alt="Running Sneakers Women" width="250">
             <h2>Running</h2>
             <p>Comfort for every kilometre.</p>
             <span class="subcategory-action">View Sneakers</span>
         </a>
 
-        <a class="subcategory-card" href="../Subcategories/WomenCasual.php">
+        <a class="subcategory-card" href="../category.php?category=women&amp;subcategory=casual">
                 <img src="../Images/CasualWomen.jpg" alt="Casual Sneakers Women" width="250">
                 <h2>Casual</h2>
                 <p>Everyday style for every occasion.</p>
@@ -49,35 +49,34 @@
 
     </div>
     </main>
-</body>
-
-<footer class="site-footer">
-
-    <div class="footer-inner">
-      <div>
-        <p class="footer-brand">HypeStep</p>
-        <p>Sneakers that fit your style and make every step count.</p>
-      </div>
-      <div>
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="/categeory/women.php">Women</a></li>
-          <li><a href="/categeory/men.php">Men</a></li>
-        </ul>
-      </div>
+    
+    <footer class="site-footer">
+      
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">HypeStep</p>
+          <p>Sneakers that fit your style and make every step count.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="../category.php?category=women">Women</a></li>
+            <li><a href="../category.php?category=men">Men</a></li>
+          </ul>
+        </div>
       <div>
         <h4>Account</h4>
         <ul>
-          <li><a href="/customer.php">Profile</a></li>
-          <li><a href="/login.php">Login</a></li>
-          <li><a href="/registration.php">Registration</a></li>
-          <li><a href="/logout.php">Logout</a></li>
+          <li><a href="../customer.php">Profile</a></li>
+          <li><a href="../login.php">Login</a></li>
+          <li><a href="../registration.php">Registration</a></li>
+          <li><a href="../logout.php">Logout</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/about.php">About</a></li>
+          <li><a href="../about.php">About</a></li>
         </ul>
       </div>
     </div>
@@ -85,5 +84,6 @@
       <p>&copy; 2026 HypeStep</p>
     </div>
   </footer>
-
-</html>
+  
+  </body>
+  </html>
