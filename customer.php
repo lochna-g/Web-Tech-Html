@@ -13,7 +13,7 @@
 </head>
 <body class="hs">
   <div class="announcement">
-    <p>Sign up and get 20% off your first order. <a href="/registration.html">Sign Up Now</a></p>
+    <p>Sign up and get 20% off your first order. <a href="registration.php">Sign Up Now</a></p>
   </div>
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
@@ -42,12 +42,14 @@
           <legend>Account data</legend>
           <div class="form-row">
             <label for="username">Username:</label>
-            <input type="text" id="username" name="username" value="sneaker_fan" autocomplete="username" required>
+            <input type="text" id="username" name="username" value="Sneaker_Fan" autocomplete="username" oninput="validateUsername()" required>
+            <small id="username-error" class="error-message"></small>
             <span class="form-hint">At least 5 characters, including uppercase and lowercase letters</span>
           </div>
           <div class="form-row">
             <label for="password">Password:</label>
-            <input type="password" id="password" name="password" value="sample1234" autocomplete="current-password" minlength="10" required>
+            <input type="password" id="password" name="password" value="sample1234" autocomplete="current-password" minlength="10" oninput="validateLoginPassword()" required>
+            <small id="password-error" class="error-message"></small>
             <span class="form-hint">At least 10 characters.</span>
           </div>
         </fieldset>
@@ -73,11 +75,11 @@
 
     <section class="section">
       <h3>Account</h3>
-      <form action="index.html" method="get" class="form form-danger">
+      <form action="index.php" method="get" class="form form-danger">
         <p class="form-hint">Deleting your account cannot be undone.</p>
         <div class="form-actions"><button type="submit" class="btn-danger">Unregister (delete account)</button></div>
       </form>
-      <p><a href="logout.html">Logout</a></p>
+      <p><a href="logout.php">Logout</a></p>
     </section>
   </main>
 
@@ -115,7 +117,7 @@
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/about.html">About</a></li>
+          <li><a href="about.php">About</a></li>
         </ul>
       </div>
     </div>

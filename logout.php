@@ -13,11 +13,11 @@
 </head>
 <body class="hs">
   <div class="announcement">
-    <p>Sign up and get 20% off your first order. <a href="/registration.php">Sign Up Now</a></p>
+    <p>Sign up and get 20% off your first order. <a href="registration.php">Sign Up Now</a></p>
   </div>
   <header class="site-header">
     <nav class="site-nav centered" aria-label="Main navigation">
-      <a href="/index.php" class="logo"><img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
+      <a href="index.php" class="logo"><img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
     </nav>
   </header>
 
@@ -52,23 +52,23 @@
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="../category/women.php">Women</a></li>
-          <li><a href="../category/men.php">Men</a></li>
+          <li><a href="category/women.php">Women</a></li>
+          <li><a href="category/men.php">Men</a></li>
         </ul>
       </div>
       <div>
         <h4>Account</h4>
         <ul>
-          <li><a href="/customer.php">Profile</a></li>
-          <li><a href="/login.php">Login</a></li>
-          <li><a href="/registration.php">Registration</a></li>
-          <li><a href="/logout.php">Logout</a></li>
+          <li><a href="customer.php">Profile</a></li>
+          <li><a href="login.php">Login</a></li>
+          <li><a href="registration.php">Registration</a></li>
+          <li><a href="logout.php">Logout</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/about.php">About</a></li>
+          <li><a href="about.php">About</a></li>
         </ul>
       </div>
     </div>

@@ -24,7 +24,7 @@
         <li><a href="customer.php">Profile</a></li>
         <li><a href="category/women.php">Women</a></li>
         <li><a href="category/men.php">Men</a></li>
-        <li><a href="shopppingcart.php" aria-current="page">Cart</a></li>
+        <li><a href="shoppingcart.php" aria-current="page">Cart</a></li>
         <li><a href="logout.php">Logout</a></li>
         <li><a href="about.php">About</a></li>
       </ul>

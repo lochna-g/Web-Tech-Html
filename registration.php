@@ -20,12 +20,12 @@
   <!-- ===== Simple header ===== -->
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="/index.php" class="logo">
+      <a href="index.php" class="logo">
         <img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home">
       </a>
 
       <ul class="nav-links">
-        <li><a href="/index.php">Home</a></li>
+        <li><a href="index.php">Home</a></li>
         <li><a href="category/women.php">Women</a></li>
         <li><a href="category/men.php">Men</a></li>
         <li><a href="about.php">About</a></li>
@@ -41,7 +41,7 @@
 
       <div class="form-row">
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="htmldeveloper" oninput="validateForm()" required>
+        <input type="text" id="username" name="username" placeholder="htmldeveloper" oninput="validateUsername()" required>
 
         <small id="username-error" class="error-message"></small>
         <small class="form-hint">At least 5 characters, including uppercase and lowercase letters</small>
@@ -65,7 +65,7 @@
       </div>
 
       <!-- a normal link instead of a button with onclick (that would be JavaScript) -->
-      <p class="form-switch">Already have an account? <a href="/login.php">Log in</a></p>
+      <p class="form-switch">Already have an account? <a href="login.php">Log in</a></p>
     </form>
   </main>
 

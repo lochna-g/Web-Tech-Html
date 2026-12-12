@@ -20,12 +20,12 @@
   <!-- ===== Simple header ===== -->
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="/index.php" class="logo">
+      <a href="index.php" class="logo">
         <img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home">
       </a>
 
       <ul class="nav-links">
-        <li><a href="/index.php">Home</a></li>
+        <li><a href="index.php">Home</a></li>
         <li><a href="category/women.php">Women</a></li>
         <li><a href="category/men.php">Men</a></li>
         <li><a href="about.php">About</a></li>
@@ -35,7 +35,7 @@
 
   <!-- ===== The form in the middle ===== -->
   <main>
-    <form class="form" action="" method="post" onsubmit="return validateForm()">
+    <form class="form" action="" method="post" onsubmit="return validateLogin()">
       <h1>Log in</h1>
       <p class="form-intro">Welcome back! Please enter your details.</p>
 
@@ -49,7 +49,7 @@
 
       <div class="form-row">
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Enter your password" oninput="validatePassword()" required>
+        <input type="password" id="password" name="password" placeholder="Enter your password" oninput="validateLoginPassword()" required>
         <small id="password-error" class="error-message"></small>
         <small class="form-hint">At least 10 characters.</small>
       </div>
@@ -59,7 +59,7 @@
       </div>
 
       <!-- a normal link instead of a button with onclick (that would be JavaScript) -->
-      <p class="form-switch">First time here? <a href="/registration.php">Register</a></p>
+      <p class="form-switch">First time here? <a href="registration.php">Register</a></p>
     </form>
   </main>
 

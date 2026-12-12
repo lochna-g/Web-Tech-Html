@@ -9,14 +9,25 @@
     $validCategories = ['men', 'women'];
     $validSubcategories = ['running', 'casual'];
 
-    if (!in_array($category, $validCategories, true)) {
-        echo "Invalid or missing category!";
+    // Error cases: send a proper status code and a readable message
+    function showCategoryError(string $message): void
+    {
+        http_response_code(400);
+        echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+           . '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+           . '<link rel="stylesheet" href="style.css"><title>Category not found - HypeStep</title></head>'
+           . '<body class="hs"><main><h1>Oops!</h1><p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>'
+           . '<p><a href="category.php?category=men">Men</a> | <a href="category.php?category=women">Women</a> | '
+           . '<a href="index.php">Home</a></p></main></body></html>';
         exit;
     }
 
-    if ($subcategory !== '' && !in_array($subcategory, $validSubcategories, true)) {
-        echo "Invalid subcategory!";
-        exit;
+    if (!is_string($category) || !in_array($category, $validCategories, true)) {
+        showCategoryError("Invalid or missing category!");
+    }
+
+    if (!is_string($subcategory) || ($subcategory !== '' && !in_array($subcategory, $validSubcategories, true))) {
+        showCategoryError("Invalid subcategory!");
     }
 
     $filteredProducts = [];
@@ -46,7 +57,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/dark.css">
@@ -216,4 +227,3 @@
 
 </body>
 </html>
-
