@@ -1,0 +1,58 @@
+/* Styles for cart, checkout, wishlist and messages. Uses the variables of style.css, so dark mode works automatically. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.cart-link { display: inline-flex; align-items: center; gap: 0.35em; }
+.cart-icon { display: inline-flex; }
+.cart-icon svg { width: 22px; height: 22px; }
+.cart-badge { background: var(--accent); color: #fff; border-radius: 999px; min-width: 1.5em; padding: 0 0.45em; text-align: center; font-size: 0.8em; font-weight: 700; }
+.cart-badge[hidden] { display: none; }
+.cart-link.is-filled .cart-icon { color: var(--accent); }
+
+.login-info { text-align: center !important; text-align-last: center !important; margin: 0.5em 0 0; font-size: 0.85em; color: var(--muted); }
+
+.notice { border-radius: 12px; padding: 0.8em 1.1em; margin: 1em 0; border: 1px solid var(--line); background: var(--gray-bg); text-align: left; text-align-last: left; }
+.notice-success { border-color: #2e8b57; }
+.notice-error { border-color: var(--accent); }
+.notice a { font-weight: 700; }
+
+.cart-page { max-width: 980px; margin: 0 auto; }
+.cart-table img { vertical-align: middle; border-radius: 10px; }
+.cart-product { display: inline-flex; align-items: center; gap: 0.7em; }
+.qty-form { display: flex; gap: 0.4em; align-items: center; }
+.qty-form input[type=number] { width: 4.5em; }
+.button-small { padding: 0.4em 0.9em; font-size: 0.85em; }
+
+.cart-empty { text-align: center; padding: 2em 1em; }
+.cart-empty p { text-align: center; text-align-last: center; }
+.cart-big-icon { color: var(--muted); }
+.cart-big-icon svg { width: 72px; height: 72px; }
+.cart-big-icon.small svg { width: 28px; height: 28px; color: var(--accent); vertical-align: middle; }
+.cart-summary-line { text-align: left !important; text-align-last: left !important; }
+.heart-big { font-size: 64px; line-height: 1; }
+
+.cart-totals { max-width: 460px; margin: 1.5em 0 0 auto; padding: 1.25em; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.cart-totals dl { display: grid; grid-template-columns: 1fr auto; gap: 0.4em 1em; margin: 0.5em 0; }
+.cart-totals dt, .cart-totals dd { margin: 0; }
+.cart-totals dd { text-align: right; }
+.cart-totals .minus { color: #2e8b57; }
+.cart-totals .grand { font-weight: 800; font-size: 1.15em; border-top: 1px solid var(--line); padding-top: 0.5em; }
+.cart-totals p { text-align: left; text-align-last: left; }
+.discount-info { background: var(--gray-bg); border-radius: 12px; padding: 0.7em 1em; }
+.discount-active { border: 2px solid #2e8b57; font-weight: 700; }
+.cart-actions { display: flex; gap: 0.75em; justify-content: flex-end; flex-wrap: wrap; align-items: center; }
+.cart-actions form { margin: 0; }
+
+.wishlist-form { margin: 0.5em 0; }
+.wishlist-btn { background: var(--white); color: var(--black); }
+.wishlist-btn .heart { color: var(--accent); }
+.wishlist-btn.is-on { background: var(--gray-bg); }
+.wishlist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; list-style: none; padding: 0; }
+.wishlist-grid li { border: 1px solid var(--line); border-radius: var(--radius); padding: 1em; text-align: center; }
+.wishlist-grid form { margin: 0.5em 0; }
+.wishlist-grid img { max-width: 100%; height: auto; }
+
+@media (max-width: 700px) { .cart-totals { margin: 1.5em 0 0; max-width: none; } .cart-actions { justify-content: stretch; } }
+html.vertical .cart-totals { margin: 1.5em 0 0; max-width: none; }
+html.dark .notice-success { border-color: #4ec58a; }
+.cart-totals dt { text-align: left; }
+.qty-form { flex-wrap: wrap; }

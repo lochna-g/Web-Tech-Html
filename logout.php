@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+logoutUser();      // ends the session; the cart lives in the session, so it is cleared too
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

@@ -1,18 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="css/dark.css">
-  <script src="js/theme.js"></script>
-  <title>About us - HypeStep</title>
-</head>
-<body class="hs">
-  <?php
+<?php
+require_once __DIR__ . '/includes/layout.php';
     $announcement = "Sign up and get 20% off your first order.";
 
     $aboutTitle = "About the seller";
@@ -35,28 +22,15 @@
 
     $footerDescription = "Sneakers that fit your style and make every step count.";
     $copyright = "© 2026 HypeStep";
-  ?>
+?>
+<?php pageHead('About us'); ?>
   <div class="announcement">
     <p>
         <?php echo $announcement; ?>
         <a href="registration.php">Sign Up Now</a>
     </p>
   </div>
-  <header class="site-header">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.php" class="logo"><img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
-      <ul class="nav-links">
-        <li><a href="customer.php">Profile</a></li>
-        <li><a href="category/women.php">Women</a></li>
-        <li><a href="category/men.php">Men</a></li>
-        <li><a href="registration.php">Registration</a></li>
-        <li><a href="login.php" id="cartLink">Login</a></li>
-        <li><a href="logout.php">Logout</a></li>
-        <li><a href="about.php">About</a></li>
-        <li><a href="shoppingcart.php">Cart</a></li>
-      </ul>
-    </nav>
-  </header>
+  <?php siteHeader(); ?>
 
   <main>
     <h2><?php echo $aboutTitle; ?></h2>
@@ -84,47 +58,4 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="newsletter">
-      <h3><?php echo $newsletterTitle; ?></h3>
-      <form action="" method="post">
-        <label for="newsletter-email" class="visually-hidden">E-mail address</label>
-        <input type="email" id="newsletter-email" name="newsletter-email" placeholder="Enter your email address" autocomplete="email" required>
-        <button type="submit">Subscribe to Newsletter</button>
-      </form>
-    </div>
-
-    <div class="footer-inner">
-      <div>
-        <p class="footer-brand">HypeStep</p>
-        <p><?php echo $footerDescription; ?></p>
-      </div>
-      <div>
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="category/women.php">Women</a></li>
-          <li><a href="category/men.php">Men</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Account</h4>
-        <ul>
-          <li><a href="customer.php">Profile</a></li>
-          <li><a href="login.php">Login</a></li>
-          <li><a href="registration.php">Registration</a></li>
-          <li><a href="logout.php">Logout</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="about.php">About</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p><?php echo $copyright; ?></p>
-    </div>
-  </footer>
-</body>
-</html>
+  <?php siteFooter(true, $footerDescription); ?>

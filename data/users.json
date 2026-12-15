@@ -1,0 +1,28 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "username": "Sneaker_Fan",
+            "password_hash": "$2y$10$Hy6GSXMLd7Tt4WG\/WxjIBOj4gcStsW83nGpy4.qwDmQV3JmS2.LFS",
+            "role": "customer",
+            "blocked": false,
+            "registered": "2026-12-01 10:00:00"
+        },
+        {
+            "id": 2,
+            "username": "Admin_Hype",
+            "password_hash": "$2y$10$2X46ZKdmm1S6S3tvEMaQYeBOPYcRcXAkxLosrYYfYl36BOJOFHCeW",
+            "role": "admin",
+            "blocked": false,
+            "registered": "2026-12-01 10:00:00"
+        },
+        {
+            "id": 3,
+            "username": "Blocked_Bob",
+            "password_hash": "$2y$10$5jkP5NvzrwYjXa1jKxIzMePzqat.6SRwT6ozGg1SzLTJbbGWWzcYC",
+            "role": "customer",
+            "blocked": true,
+            "registered": "2026-12-01 10:00:00"
+        }
+    ]
+}

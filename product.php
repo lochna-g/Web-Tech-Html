@@ -3,7 +3,8 @@
    product.php?pid=6                 -> one product with the purchase form
    product.php?pid1=6&pid2=10        -> two products side by side
    Missing / empty / invalid parameters are handled below. */
-require __DIR__ . '/includes/products.php';
+require_once __DIR__ . '/includes/layout.php';
+$currentUser = currentUser();
 
 $products = loadProducts();
 $mode = 'error';          // 'single', 'compare' or 'error'
@@ -62,38 +63,7 @@ function listingLink(array $p): string
     ]);
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="css/product.css">
-    <link rel="stylesheet" href="css/dark.css">
-    <script src="js/theme.js"></script>
-    <script src="js/cart.js" defer></script>
-    <title><?= e($title) ?> - HypeStep</title>
-</head>
-<body class="hs">
-    <header class="site-header">
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="index.php" class="logo">
-                <img src="Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home" width="200" height="100">
-            </a>
-            <ul class="nav-links">
-                <li><a href="customer.php">Profile</a></li>
-                <li><a href="category.php?category=women">Women</a></li>
-                <li><a href="category.php?category=men">Men</a></li>
-                <li><a href="logout.php">Logout</a></li>
-                <li><a href="about.php">About</a></li>
-                <li><a href="shoppingcart.php">Cart</a></li>
-            </ul>
-        </nav>
-    </header>
-
+<?php pageHead($title . ' ', ['css/product.css']); siteHeader(); ?>
     <main class="product-detail-page">
 <?php if ($mode === 'single'): ?>
         <div class="product-layout">
@@ -117,7 +87,12 @@ function listingLink(array $p): string
                     <li>Fastening: <?= e($product['fastening']) ?></li>
                 </ul>
 
-                <form class="purchase-form">
+                <?= renderFlashes() ?>
+                <form class="purchase-form js-cart-form" method="post" action="cart_action.php">
+                    <?= csrfField() ?>
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="pid" value="<?= (int)$product['pid'] ?>">
+                    <input type="hidden" name="return" value="product.php?pid=<?= (int)$product['pid'] ?>">
                     <label for="shoe-size">Choose your size</label>
                     <select id="shoe-size" name="size" required>
                         <option value="" disabled selected>Select a size</option>
@@ -127,10 +102,11 @@ function listingLink(array $p): string
                     </select>
 
                     <label for="quantity">Quantity</label>
-                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
-                </form>
+                    <input type="number" id="quantity" name="quantity" min="1" max="<?= MAX_QTY_PER_LINE ?>" value="1" required>
 
-                <button type="button" class="add-to-cart">Add to shopping cart</button>
+                    <button type="submit" class="add-to-cart">Add to shopping cart</button>
+                </form>
+                <?= wishlistButton((int)$product['pid'], $currentUser, 'product.php?pid=' . (int)$product['pid']) ?>
                 <hr>
                 <p><a href="<?= e(listingLink($product)) ?>">Back to <?= e($product['subcategory']) ?> sneakers</a></p>
             </section>
@@ -173,38 +149,4 @@ function listingLink(array $p): string
 <?php endif; ?>
     </main>
 
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div>
-                <p class="footer-brand">HypeStep</p>
-                <p>Sneakers that fit your style and make every step count.</p>
-            </div>
-            <div>
-                <h4>Shop</h4>
-                <ul>
-                    <li><a href="category.php?category=women">Women</a></li>
-                    <li><a href="category.php?category=men">Men</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>Account</h4>
-                <ul>
-                    <li><a href="customer.php">Profile</a></li>
-                    <li><a href="login.php">Login</a></li>
-                    <li><a href="registration.php">Registration</a></li>
-                    <li><a href="logout.php">Logout</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="about.php">About</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 HypeStep</p>
-        </div>
-    </footer>
-</body>
-</html>
+<?php siteFooter();

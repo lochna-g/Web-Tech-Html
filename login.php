@@ -1,74 +1,81 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+
+$next = safeLocalUrl($_REQUEST['next'] ?? null, 'customer.php');
+if (currentUser() !== null) {
+    redirect($next);
+}
+$error = null;
+$username = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim((string)($_POST['username'] ?? ''));
+    if (!verifyCsrf()) {
+        $error = 'Your session expired. Please try again.';
+    } elseif (!loginUser($username, (string)($_POST['password'] ?? ''))) {
+        $error = 'Wrong username or password.';       // same message for both cases: do not reveal which usernames exist
+    } else {
+        redirect($next);
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login – HypeStep</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/dark.css">
   <script src="js/theme.js"></script>
 </head>
-
-<!-- "hs" = your main style, "auth" = the extra styles for login/registration -->
 <body class="hs auth">
-
-  <!-- ===== Simple header ===== -->
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.php" class="logo">
-        <img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home">
-      </a>
-
+      <a href="index.php" class="logo"><img src="./Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home"></a>
       <ul class="nav-links">
         <li><a href="index.php">Home</a></li>
-        <li><a href="category/women.php">Women</a></li>
-        <li><a href="category/men.php">Men</a></li>
+        <li><a href="category.php?category=women">Women</a></li>
+        <li><a href="category.php?category=men">Men</a></li>
         <li><a href="about.php">About</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- ===== The form in the middle ===== -->
   <main>
-    <form class="form" action="" method="post" onsubmit="return validateLogin()">
+    <form class="form" action="login.php" method="post" onsubmit="return validateLogin()">
       <h1>Log in</h1>
       <p class="form-intro">Welcome back! Please enter your details.</p>
+      <?= renderFlashes() ?>
+<?php if ($error !== null): ?>
+      <p class="notice notice-error" role="alert"><?= e($error) ?></p>
+<?php endif; ?>
+      <?= csrfField() ?>
+      <input type="hidden" name="next" value="<?= e($next) ?>">
 
       <div class="form-row">
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="htmldeveloper" oninput="validateUsername()" required>
-
+        <input type="text" id="username" name="username" value="<?= e($username) ?>" placeholder="htmldeveloper" autocomplete="username" oninput="validateUsername()" required>
         <small id="username-error" class="error-message"></small>
         <small class="form-hint">At least 5 characters, including uppercase and lowercase letters</small>
       </div>
 
       <div class="form-row">
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Enter your password" oninput="validateLoginPassword()" required>
+        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" oninput="validateLoginPassword()" required>
         <small id="password-error" class="error-message"></small>
         <small class="form-hint">At least 10 characters.</small>
       </div>
 
-      <div class="form-actions">
-        <button type="submit" class="button-full">Log in</button>
-      </div>
-
-      <!-- a normal link instead of a button with onclick (that would be JavaScript) -->
-      <p class="form-switch">First time here? <a href="registration.php">Register</a></p>
+      <div class="form-actions"><button type="submit" class="button-full">Log in</button></div>
+      <p class="form-switch">First time here? <a href="registration.php?next=<?= e(urlencode($next)) ?>">Register</a></p>
     </form>
   </main>
 
-  <!-- ===== Simple footer ===== -->
-  <footer class="site-footer footer-simple">
-    <p>HypeStep © 2026. All rights reserved.</p>
-  </footer>
-
+  <footer class="site-footer footer-simple"><p>HypeStep © 2026. All rights reserved.</p></footer>
   <script src="js/validation.js"></script>
-
 </body>
 </html>

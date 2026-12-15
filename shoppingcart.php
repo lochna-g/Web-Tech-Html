@@ -1,87 +1,98 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="css/dark.css">
-  <script src="js/theme.js"></script>
-  <script src="js/extras.js" defer></script>
-  <script src="js/cart.js" defer></script>
-  <title>Shopping Cart - HypeStep</title>
-</head>
-<body class="hs">
-  <div class="announcement">
-    <p>Sign up and get 20% off your first order. <a href="registration.php">Sign Up Now</a></p>
-  </div>
-  <header class="site-header">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.php" class="logo"><img src="Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep" width="200" height="100"></a>
-      <ul class="nav-links">
-        <li><a href="customer.php">Profile</a></li>
-        <li><a href="category/women.php">Women</a></li>
-        <li><a href="category/men.php">Men</a></li>
-        <li><a href="shoppingcart.php" aria-current="page">Cart</a></li>
-        <li><a href="logout.php">Logout</a></li>
-        <li><a href="about.php">About</a></li>
-      </ul>
-    </nav>
-  </header>
+<?php
+/* Shopping cart page: shows the cart from the session, lets the customer change quantities / remove items,
+   shows VAT and the automatic loyalty discount, and leads to checkout. */
+require_once __DIR__ . '/includes/layout.php';
+require_once __DIR__ . '/includes/discounts.php';
 
-  <main>
-    <h2>Your shopping cart</h2>
+$user = currentUser();
+$lines = cartLines();
+$discount = customerDiscount($user);
+$totals = calculateTotals($lines, $discount['percent']);
+$empty = !$lines;
 
-    <section class="section">
-      <h3>Items</h3>
-      <p id="cart-empty">Your cart is empty. Pick some sneakers from the <a href="category/men.php">men</a> or <a href="category/women.php">women</a> pages.</p>
-      <div class="table-wrap">
-        <table id="cart-table" hidden>
-          <caption class="visually-hidden">Items in your cart</caption>
-          <thead>
-            <tr><th scope="col">Product</th><th scope="col">Size</th><th scope="col">Quantity</th><th scope="col">Price</th><th scope="col">Action</th></tr>
-          </thead>
-          <tbody id="cart-body"></tbody>
+pageHead('Shopping cart', [], []);
+siteHeader();
+?>
+<main class="cart-page">
+    <h1>Your shopping cart</h1>
+    <?= renderFlashes() ?>
+
+<?php if ($empty): ?>
+    <section class="cart-empty">
+        <div class="cart-big-icon"><?= cartIcon(false) ?></div>
+        <h2>Your cart is empty</h2>
+        <p>Find your next pair and add it to the cart.</p>
+        <p><a class="button" href="category.php?category=men">Men</a> <a class="button button-outline" href="category.php?category=women">Women</a></p>
+    </section>
+<?php else: ?>
+    <p class="cart-summary-line"><span class="cart-big-icon small"><?= cartIcon(true) ?></span>
+       <?= cartCount() ?> item<?= cartCount() === 1 ? '' : 's' ?> in your cart</p>
+
+    <div class="table-wrap">
+        <table class="cart-table">
+            <caption class="visually-hidden">Items in your cart</caption>
+            <thead><tr><th scope="col">Product</th><th scope="col">Size</th><th scope="col">Price</th>
+                <th scope="col">Quantity</th><th scope="col">Total</th><th scope="col">Remove</th></tr></thead>
+            <tbody>
+<?php foreach ($lines as $l): ?>
+                <tr>
+                    <td><a class="cart-product" href="product.php?pid=<?= $l['pid'] ?>">
+                        <img src="<?= e($l['image']) ?>" alt="" width="64"> <?= e($l['name']) ?></a></td>
+                    <td>EU <?= $l['size'] ?></td>
+                    <td><?= e(formatMoney($l['unit_cents'])) ?></td>
+                    <td>
+                        <form method="post" action="cart_action.php" class="qty-form">
+                            <?= csrfField() ?>
+                            <input type="hidden" name="action" value="update">
+                            <input type="hidden" name="key" value="<?= e($l['key']) ?>">
+                            <input type="hidden" name="return" value="shoppingcart.php">
+                            <label class="visually-hidden" for="q-<?= e($l['key']) ?>">Quantity of <?= e($l['name']) ?></label>
+                            <input type="number" id="q-<?= e($l['key']) ?>" name="quantity" min="1" max="<?= MAX_QTY_PER_LINE ?>" value="<?= $l['qty'] ?>" required>
+                            <button type="submit" class="button-small">Update</button>
+                        </form>
+                    </td>
+                    <td><?= e(formatMoney($l['line_cents'])) ?></td>
+                    <td>
+                        <form method="post" action="cart_action.php">
+                            <?= csrfField() ?>
+                            <input type="hidden" name="action" value="remove">
+                            <input type="hidden" name="key" value="<?= e($l['key']) ?>">
+                            <input type="hidden" name="return" value="shoppingcart.php">
+                            <button type="submit" class="button-small button-outline" aria-label="Remove <?= e($l['name']) ?> size <?= $l['size'] ?>">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+<?php endforeach; ?>
+            </tbody>
         </table>
-      </div>
-      <div id="cart-summary" hidden>
-        <p><strong>Cart total: <span id="cart-total">&euro; 0.00</span></strong></p>
-        <button type="button" id="clear-cart" class="button-outline">Empty cart</button>
-      </div>
-    </section>
+    </div>
 
-    <!-- Task 4 (part 2): uses applyDiscountCode() and calculateShipping() from js/extras.js -->
-    <section class="section" aria-labelledby="extras-title">
-      <h3 id="extras-title">Discount code &amp; shipping</h3>
-      <form id="extras-form" class="form">
-        <div class="form-row">
-          <label for="extras-price">Order total (&euro;)</label>
-          <input type="number" id="extras-price" min="0" step="0.01" placeholder="e.g. 79.99" required>
-        </div>
-        <div class="form-row">
-          <label for="extras-code">Discount code</label>
-          <input type="text" id="extras-code" placeholder="e.g. WELCOME20">
-          <small class="form-hint">Try WELCOME20, SNEAK10 or HYPE5.</small>
-        </div>
-        <div class="form-row">
-          <label for="extras-region">Shipping to</label>
-          <select id="extras-region">
-            <option value="de">Germany</option>
-            <option value="eu">Other EU country</option>
-            <option value="world">Rest of the world</option>
-          </select>
-        </div>
-        <div class="form-actions"><button type="submit" class="button-full">Calculate</button></div>
-        <p id="discount-output" aria-live="polite"></p>
-        <p id="shipping-output" aria-live="polite"></p>
-      </form>
-    </section>
-  </main>
+    <section class="cart-totals" aria-label="Order summary">
+        <p class="discount-info<?= $discount['percent'] > 0 ? ' discount-active' : '' ?>"><?= e(discountMessage($user, $discount)) ?></p>
+        <dl>
+            <dt>Items (incl. VAT)</dt><dd><?= e(formatMoney($totals['items_gross'])) ?></dd>
+<?php if ($totals['discount_percent'] > 0): ?>
+            <dt>Discount (<?= $totals['discount_percent'] ?> %)</dt><dd class="minus">- <?= e(formatMoney($totals['discount'])) ?></dd>
+<?php endif; ?>
+            <dt>Net amount</dt><dd><?= e(formatMoney($totals['net'])) ?></dd>
+            <dt>VAT (<?= (int)round(VAT_RATE * 100) ?> %)</dt><dd><?= e(formatMoney($totals['tax'])) ?></dd>
+            <dt class="grand">Total to pay</dt><dd class="grand"><?= e(formatMoney($totals['total'])) ?></dd>
+        </dl>
+        <p class="form-hint">Prices already include VAT; the net amount and the VAT are shown for information. Shipping is free.</p>
 
-  <footer class="site-footer footer-simple">
-    <p>&copy; 2026 HypeStep</p>
-  </footer>
-</body>
-</html>
+        <div class="cart-actions">
+            <form method="post" action="cart_action.php">
+                <?= csrfField() ?><input type="hidden" name="action" value="clear"><input type="hidden" name="return" value="shoppingcart.php">
+                <button type="submit" class="button-outline">Empty cart</button>
+            </form>
+            <a class="button" href="checkout.php"><?= $user === null ? 'Log in to order' : 'Proceed to checkout' ?></a>
+        </div>
+<?php if ($user === null): ?>
+        <p class="form-hint">You will be asked to log in (or register) before you can order. Your cart is kept.</p>
+<?php elseif (isBlocked($user)): ?>
+        <p class="notice notice-error">Your account is blocked. You cannot place orders.</p>
+<?php endif; ?>
+    </section>
+<?php endif; ?>
+</main>
+<?php siteFooter();
