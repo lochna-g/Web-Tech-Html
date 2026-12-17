@@ -37,3 +37,65 @@ function countCustomerOrders(string $username, ?array $orders = null): int
     }
     return $count;
 }
+
+function cancelOrder(int $orderId, string $username): bool
+{
+    $cancelled = false;
+
+    $saved = modifyJsonFile('orders.json', function (array $data) use ($orderId, $username, &$cancelled) {
+        foreach ($data['orders'] as &$order) {
+            if ($order['id'] === $orderId && ($order['user'] === $username && $order['status'] === 'new')) {
+                $order['status'] = 'cancelled';
+                $order['updated'] = date('Y-m-d H:i:s');
+                $cancelled = true;
+                break;
+            }
+        }
+
+        return $data;
+    }, ['orders' => []]);
+
+    return $saved !== null && $cancelled;
+}
+
+function updateOrderStatus(int $orderId, string $newStatus, ?string $reason = null): bool
+{
+    $updated = false;
+
+    $allowedTransitions = [
+        'new' => ['processing', 'rejected'],
+        'processing' => ['finished'],
+    ];
+
+    if ($newStatus === 'rejected' && trim($reason) === '') {
+        return false; // Rejecting an order requires a reason
+    }
+
+    $saved = modifyJsonFile('orders.json', function (array $data) use ($orderId, $newStatus, $reason, &$updated) {
+        foreach ($data['orders'] as &$order) {
+            if ($order['id'] === $orderId) {
+                $currentStatus = $order['status'];
+                if (in_array($newStatus, $allowedTransitions[$currentStatus] ?? [], true)) {
+                    $order['status'] = $newStatus;
+                    $order['updated'] = date('Y-m-d H:i:s');
+                    $updated = true;
+                    break;
+                }
+
+                $order['status'] = $newStatus;
+                $order['updated'] = date('Y-m-d H:i:s');
+
+                if ($newStatus === 'rejected') {
+                    $order['reject_reason'] = trim($reason);
+                } 
+
+                $updated = true;
+                break;
+            }
+        }
+
+        return $data;
+    }, ['orders' => []]);
+
+    return $saved !== null && $updated;
+}

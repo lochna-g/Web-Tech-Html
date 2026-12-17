@@ -52,6 +52,7 @@ function siteHeader(bool $withSearch = false): void
        . '<a href="' . $r . 'index.php" class="logo"><img src="' . $r . 'Images/HypeStep sneaker logo with motion emblem.png" alt="HypeStep home" width="200" height="100"></a>'
        . '<ul class="nav-links">'
        . '<li><a href="' . $r . 'customer.php">Profile</a></li>'
+       . (isAdmin($user)? '<li><a href="' . $r . 'admin.php">Admin</a></li>': '')
        . '<li><a href="' . $r . 'category/women.php">Women</a></li>'
        . '<li><a href="' . $r . 'category/men.php">Men</a></li>'
        . '<li><a href="' . $r . 'wishlist.php">Wishlist</a></li>'

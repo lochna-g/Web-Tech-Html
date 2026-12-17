@@ -8,6 +8,28 @@ if ($user === null) {
     flash('Please log in to see your customer area.', 'info');
     redirect('login.php?next=' . urlencode('customer.php'));
 }
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    if (!verifyCsrf()) {
+        flash('Invalid request.', 'error');
+        redirect('customer.php');
+    }
+
+    if (($_POST['action'] ?? '') === 'cancel') {
+
+        $orderId = (int)($_POST['order_id'] ?? 0);
+
+        if (cancelOrder($orderId, $user['username'])) {
+            flash('Your order has been cancelled.', 'success');
+        } else {
+            flash('This order cannot be cancelled.', 'error');
+        }
+    }
+
+    redirect('customer.php');
+}
+
 $orders = array_reverse(ordersOfCustomer($user['username']));
 $discount = customerDiscount($user);
 
@@ -38,14 +60,46 @@ siteHeader();
 <?php else: ?>
         <div class="table-wrap"><table>
             <caption class="visually-hidden">Your orders</caption>
-            <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Items</th><th scope="col">Discount</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+            <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Items</th><th scope="col">Discount</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
             <tbody>
 <?php foreach ($orders as $o): ?>
                 <tr><td>#<?= (int)$o['id'] ?></td><td><?= e(substr($o['created'], 0, 10)) ?></td>
                     <td><?= e(implode(', ', array_map(fn($i) => $i['qty'] . ' x ' . $i['name'] . ' (EU ' . $i['size'] . ')', $o['items']))) ?></td>
                     <td><?= $o['discount_percent'] > 0 ? (int)$o['discount_percent'] . ' %' : '-' ?></td>
                     <td><?= e(formatMoney(toCents((float)$o['total']))) ?></td>
-                    <td><?= e(ucfirst($o['status'])) ?><?= !empty($o['reject_reason']) ? ' (' . e($o['reject_reason']) . ')' : '' ?></td></tr>
+                    <td>
+                            <?= e(ucfirst($o['status'])) ?>
+
+                            <?= !empty($o['reject_reason'])
+                                ? ' (' . e($o['reject_reason']) . ')'
+                                : '' ?>
+                        </td>
+
+                        <td>
+                            <?php if ($o['status'] === 'new'): ?>
+
+                                <form method="post" action="customer.php">
+
+                                    <?= csrfField() ?>
+
+                                    <input type="hidden" name="action" value="cancel">
+
+                                    <input type="hidden" name="order_id"
+                                        value="<?= (int)$o['id'] ?>">
+
+                                    <button type="submit" class="button-outline">
+                                        Cancel order
+                                    </button>
+
+                                </form>
+
+                            <?php else: ?>
+
+                                -
+
+                            <?php endif; ?>
+                        </td>
+                        </tr>
 <?php endforeach; ?>
             </tbody>
         </table></div>

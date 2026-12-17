@@ -181,3 +181,29 @@ function renderFlashes(): string
     }
     return $html;
 }
+
+function setCustomerBlocked(int $userId, bool $blocked): bool
+{
+    $updated = false;
+
+    $saved = modifyJsonFile('users.json', function (array $data)
+        use ($userId, $blocked, &$updated) {
+
+        foreach ($data['users'] as &$user) {
+
+            if ($user['id'] === $userId &&
+                $user['role'] === 'customer') {
+
+                $user['blocked'] = $blocked;
+
+                $updated = true;
+                break;
+            }
+        }
+
+        return $data;
+
+    }, ['users' => []]);
+
+    return $saved !== null && $updated;
+}
