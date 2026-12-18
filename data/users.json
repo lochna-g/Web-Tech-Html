@@ -3,9 +3,9 @@
         {
             "id": 1,
             "username": "Sneaker_Fan",
-            "password_hash": "$2y$10$Hy6GSXMLd7Tt4WG/WxjIBOj4gcStsW83nGpy4.qwDmQV3JmS2.LFS",
+            "password_hash": "$2y$10$Hy6GSXMLd7Tt4WG\/WxjIBOj4gcStsW83nGpy4.qwDmQV3JmS2.LFS",
             "role": "customer",
-            "blocked": true,
+            "blocked": false,
             "registered": "2026-12-01 10:00:00"
         },
         {
@@ -23,14 +23,6 @@
             "role": "customer",
             "blocked": true,
             "registered": "2026-12-01 10:00:00"
-        },
-        {
-            "id": 4,
-            "username": "Sarah",
-            "password_hash": "$2y$10$1IKgPXjFTyv8cG1cDrfva.alGvAGHpg23Izvq5BFF21vKMZfX.2iS",
-            "role": "admin",
-            "blocked": false,
-            "registered": "2026-12-17 23:05:26"
         }
     ]
 }
