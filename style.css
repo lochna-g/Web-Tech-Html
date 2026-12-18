@@ -501,3 +501,44 @@ main.home-main { max-width: none; margin: 0; padding: 0; text-align: left; }
     background-color: #eeeeee;
     color: black;
 }
+
+/* Task 5 - Product search and filtering */
+
+.search-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.search-card {
+    padding: 16px;
+    text-align: center;
+}
+
+.search-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.search-card h3 {
+    margin-top: 15px;
+}
+
+.search-card .button-outline {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .search-results {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .search-results {
+        grid-template-columns: 1fr;
+    }
+}

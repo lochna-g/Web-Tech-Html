@@ -61,9 +61,9 @@ function siteHeader(bool $withSearch = false): void
                 : '<li><a href="' . $r . 'login.php">Login</a></li><li><a href="' . $r . 'registration.php">Registration</a></li>')
        . '<li><a href="' . $r . 'about.php">About</a></li></ul>';
     if ($withSearch) {
-        echo '<form class="header-search" role="search" action="#">'
+        echo '<form class="header-search" role="search" action="' . $r . 'search.php" method="get">'
            . '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>'
-           . '<input type="search" name="q" placeholder="Search for sneakers..." aria-label="Search for sneakers"></form>';
+           . '<input type="search" name="search" placeholder="Search for sneakers..." aria-label="Search for sneakers"></form>';
     }
     echo '</nav></header>';
     if ($user !== null) {
