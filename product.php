@@ -297,7 +297,15 @@ function listingLink(array $p): string
 
         <?php if (empty($reviews)): ?>
 
+        <?php if ($currentUser !== null && ($currentUser['role'] ?? '') === 'customer' && !isBlocked($currentUser)): ?>
+
             <p>No reviews yet. Be the first to review this product!</p>
+
+        <?php else: ?>
+
+            <p>No reviews yet.</p>
+
+        <?php endif; ?>
 
         <?php else: ?>
 
