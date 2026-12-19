@@ -4,6 +4,8 @@
    product.php?pid1=6&pid2=10        -> two products side by side
    Missing / empty / invalid parameters are handled below. */
 require_once __DIR__ . '/includes/layout.php';
+require_once __DIR__ . '/includes/review_store.php';
+
 $currentUser = currentUser();
 
 $products = loadProducts();
@@ -44,6 +46,84 @@ if (empty($products)) {
     }
 }
 
+/* Product ratings and reviews */
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && ($_POST['action'] ?? '') === 'review') {
+
+    verifyCsrf();
+
+    if ($mode !== 'single') {
+        http_response_code(400);
+        exit('Invalid product.');
+    }
+
+    $reviewUrl = 'product.php?pid=' . (int)$product['pid'];
+
+    if ($currentUser === null) {
+        redirect('login.php');
+        exit;
+    }
+
+    if (($currentUser['role'] ?? '') !== 'customer'
+        || isBlocked($currentUser)) {
+
+        flash('You cannot submit a review.', 'error');
+        redirect($reviewUrl);
+        exit;
+    }
+
+    $rating = filter_var(
+        $_POST['rating'] ?? '',
+        FILTER_VALIDATE_INT
+    );
+
+    $comment = $_POST['comment'] ?? '';
+
+    if ($rating === false || $rating < 1 || $rating > 5
+        || !is_string($comment)) {
+
+        flash('Please enter a valid review.', 'error');
+
+    } elseif (saveReview(
+        (int)$product['pid'],
+        $currentUser['username'],
+        $rating,
+        $comment
+    )) {
+
+        flash('Your review has been saved.', 'success');
+
+    } else {
+
+        flash('Could not save your review.', 'error');
+    }
+
+    redirect($reviewUrl);
+    exit;
+}
+
+$reviews = [];
+$average = 0.0;
+$myReview = null;
+
+if ($mode === 'single') {
+
+    $reviews = reviewsOfProduct((int)$product['pid']);
+    $average = averageRating((int)$product['pid']);
+
+    if ($currentUser !== null) {
+
+        foreach ($reviews as $review) {
+
+            if ($review['user'] === $currentUser['username']) {
+                $myReview = $review;
+                break;
+            }
+        }
+    }
+}
+
 /* Title of the page */
 if ($mode === 'single') {
     $title = $product['name'];
@@ -73,6 +153,29 @@ function listingLink(array $p): string
 
             <section class="product-info">
                 <h1><?= e($product['name']) ?></h1>
+                <div class="product-rating">
+
+                <?php if (empty($reviews)): ?>
+
+                    <span class="rating-stars">☆☆☆☆☆</span>
+                    <span>No reviews yet</span>
+
+                <?php else: ?>
+
+                    <span class="rating-stars">
+                        <?= str_repeat('★', (int)round($average)) ?>
+                        <?= str_repeat('☆', 5 - (int)round($average)) ?>
+                    </span>
+
+                    <strong><?= number_format($average, 1) ?>/5</strong>
+
+                    <a href="#reviews">
+                        (<?= count($reviews) ?> reviews)
+                    </a>
+
+                <?php endif; ?>
+
+                </div>
                 <p class="product-description"><?= e($product['description']) ?></p>
                 <p class="product-price"><strong>Price: €<?= formatPrice($product['price']) ?></strong></p>
 
@@ -111,6 +214,121 @@ function listingLink(array $p): string
                 <p><a href="<?= e(listingLink($product)) ?>">Back to <?= e($product['subcategory']) ?> sneakers</a></p>
             </section>
         </div>
+
+        <section id="reviews" class="reviews-section">
+
+    <h2>Customer reviews</h2>
+
+    <?php if ($currentUser !== null
+        && ($currentUser['role'] ?? '') === 'customer'
+        && !isBlocked($currentUser)): ?>
+
+        <form class="review-form" method="post"
+              action="product.php?pid=<?= (int)$product['pid'] ?>">
+
+            <?= csrfField() ?>
+
+            <input type="hidden" name="action" value="review">
+
+            <h3>
+                <?= $myReview === null
+                    ? 'Write a review'
+                    : 'Edit your review' ?>
+            </h3>
+
+            <fieldset class="rating-fieldset">
+
+                <legend>Your rating</legend>
+
+                <div class="star-rating">
+
+                    <?php for ($i = 5; $i >= 1; $i--): ?>
+
+                        <input type="radio"
+                               id="star<?= $i ?>"
+                               name="rating"
+                               value="<?= $i ?>"
+                               <?= (int)($myReview['rating'] ?? 0)
+                                   === $i ? 'checked' : '' ?>
+                               required>
+
+                        <label for="star<?= $i ?>"
+                               aria-label="<?= $i ?> stars">
+                            ★
+                        </label>
+
+                    <?php endfor; ?>
+
+                </div>
+
+            </fieldset>
+
+            <label for="review-comment">Your review</label>
+
+            <textarea id="review-comment"
+                      name="comment"
+                      rows="4"
+                      maxlength="1000"
+                      placeholder="Tell us about your experience..."
+                      required><?= e($myReview['comment'] ?? '') ?></textarea>
+
+            <button type="submit" class="add-to-cart">
+                <?= $myReview === null
+                    ? 'Submit review'
+                    : 'Update review' ?>
+            </button>
+
+        </form>
+
+    <?php elseif ($currentUser === null): ?>
+
+        <p>
+            <a href="login.php">Log in</a>
+            to write a review.
+        </p>
+
+    <?php else: ?>
+
+        <p>Your account cannot submit reviews.</p>
+
+    <?php endif; ?>
+
+    <div class="review-list">
+
+        <?php if (empty($reviews)): ?>
+
+            <p>No reviews yet. Be the first to review this product!</p>
+
+        <?php else: ?>
+
+            <?php foreach (array_reverse($reviews) as $review): ?>
+
+                <article class="review-card">
+
+                    <h3><?= e($review['user']) ?></h3>
+
+                    <div class="rating-stars">
+                        <?= str_repeat('★', (int)$review['rating']) ?>
+                        <?= str_repeat('☆', 5 - (int)$review['rating']) ?>
+                    </div>
+
+                    <p class="review-date">
+                        <?= e(date('d.m.Y', strtotime(
+                            $review['updated'] ?? $review['created']
+                        ))) ?>
+                    </p>
+
+                    <p><?= nl2br(e($review['comment'])) ?></p>
+
+                </article>
+
+            <?php endforeach; ?>
+
+        <?php endif; ?>
+
+    </div>
+
+</section>
 
 <?php elseif ($mode === 'compare'): ?>
         <h1>Compare sneakers</h1>

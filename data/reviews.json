@@ -1,0 +1,12 @@
+{
+    "reviews": [
+        {
+            "pid": 1,
+            "user": "User_one",
+            "rating": 5,
+            "comment": "Nice product",
+            "created": "2026-12-19T14:15:23+01:00",
+            "updated": "2026-12-19T14:18:02+01:00"
+        }
+    ]
+}
